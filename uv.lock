@@ -107,7 +107,7 @@ wheels = [
 ]
 
 [[package]]
-name = "editor-run1"
+name = "cwupid-edit"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
