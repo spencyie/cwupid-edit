@@ -1,0 +1,9 @@
+{
+ "clarity_coarse": "tone_nets/clarity_coarse.pt",
+ "clarity_fine": "tone_nets/clarity_fine.pt",
+ "jpath": "jpath/models_final",
+ "jpath_ops": "jpath/ops_v2",
+ "looks": "looks/tables_v1",
+ "shadows": "tone_nets/shadows.pt",
+ "xtools_root": "xtools"
+}

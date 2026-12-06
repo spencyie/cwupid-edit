@@ -1,0 +1,349 @@
+{
+  "schema": "editor-rl-reward-settings/1",
+  "plan_version": "2026-11-24.80",
+  "plan_file": "research/jarvisevo_successor/CURRENT_PLAN_LABELS_AND_REWARD.md (branch codex/topup-sample-standard-plan-20261120)",
+  "about": [
+    "Every weight, threshold and scale of the RL reward (plan section 8.3). The code in this folder holds none.",
+    "Each entry is {value, register_id, status}. register_id names the item in labels_reward_plan/register.json.",
+    "status is that item's status in the register at plan version 2026-11-24.80.",
+    "An entry with register_id null is a value the register does not hold. It is tagged PLACEHOLDER or PROPOSAL and carries a reason.",
+    "Change a value here, never in the code. tools: python -m training.fast.reward.show_settings --open lists every entry that is not DECIDED or MEASURED."
+  ],
+  "values": {
+    "bands": {
+      "invalid_value": {
+        "value": 0.0, "register_id": "reward.bands", "status": "DECIDED",
+        "note": "U of an invalid or stopped result."
+      },
+      "valid_base": {
+        "value": 1.0, "register_id": "reward.bands", "status": "DECIDED",
+        "note": "U = valid_base + c + u for a valid result: 1 to 2 with a failed critical check, 2 to 3 with all passed."
+      },
+      "mode": {
+        "value": "ramp", "register_id": "reward.band_ramp", "status": "DECIDED",
+        "note": "ramp: c falls from 1 to 0 across each critical check's margin. hard: c is 0 or 1 (the 28 Oct step, kept for comparison only)."
+      },
+      "u_headroom": {
+        "value": 1e-09, "register_id": null, "status": "PLACEHOLDER",
+        "reason": "Section 8.3 says 0 <= u < 1. This is how far below 1 the top of u is held so a band can never spill into the next. Not a tunable of the plan."
+      }
+    },
+    "pinning": {
+      "tier_weight": {
+        "value": {"strong": 3.0, "moderate": 2.0, "slight": 1.0},
+        "register_id": "label.pinning_formula_human", "status": "DECIDED",
+        "note": "Weight of each visible change of the person's edit in the pinning average."
+      },
+      "not_asked": {
+        "value": 0.0, "register_id": "label.pinning_formula_human", "status": "DECIDED"
+      },
+      "asked": {
+        "value": 0.5, "register_id": "label.pinning_formula_human", "status": "DECIDED",
+        "note": "The request asks for the change and gives no amount."
+      },
+      "asked_with_amount": {
+        "value": 1.0, "register_id": "label.pinning_formula_human", "status": "DECIDED"
+      },
+      "untiered_counts_as": {
+        "value": "strong", "register_id": null, "status": "PLACEHOLDER",
+        "reason": "A black-and-white conversion has no size tier on the label. The labeling code gives it weight 3, the weight of a strong change, so it is counted as strong here. The register has no item for it."
+      }
+    },
+    "checks": {
+      "unresolved_satisfaction": {
+        "value": 0.0, "register_id": "reward.bands", "status": "DECIDED",
+        "note": "A check that could not be measured counts as failed: 'valid with a failed or unresolved critical check = 1+u'."
+      },
+      "salience_weight": {
+        "value": {"strong": 3.0, "moderate": 2.0, "slight": 1.0},
+        "register_id": "reward.salience", "status": "PLACEHOLDER",
+        "note": "Weight of each measured check inside the measured-effect average E."
+      },
+      "critical_rule": {
+        "value": "per_note_whole_first", "register_id": null, "status": "PROPOSAL",
+        "reason": "Decided by the coordinating session on 25 Nov 2026 under the owner's rule that design decisions are referred to it; for the owner's review with the final design."
+      },
+      "unstated_cap_rule": {
+        "value": "plan", "register_id": null, "status": "PROPOSAL",
+        "reason": "Decided by the coordinating session on 26 Nov 2026 under the owner's rule that design decisions are referred to it, for the owner's review with the final design: when a request states no amount, the upper cap of a check must never sit below what the person themselves did. plan: the plausible cap (behaviour before the decision, kept as the default until the owner decides); none: no upper cap when no amount is stated; own_factor: the larger of the plausible cap and unstated_cap_own_factor times the person's own measured change for that fact, with the plausible cap's ramp fraction. A fact whose own change could not be measured keeps the plausible cap."
+      },
+      "unstated_cap_own_factor": {
+        "value": 1.5, "register_id": null, "status": "PROPOSAL",
+        "reason": "With unstated_cap_rule own_factor: how far past the person's own change a result may go before the cap's ramp starts. 1.5 is the coordinating session's default of 26 Nov 2026, for the owner's review. Must be at least 1, so the cap never sits below what the person did."
+      },
+      "critical_tiers": {
+        "value": ["moderate", "strong"], "register_id": "reward.salience", "status": "PLACEHOLDER",
+        "note": "A representative selected by critical_rule must have one of these sizes to be critical."
+      },
+      "ramp": {
+        "visible_edge_fraction": {
+          "value": 0.5, "register_id": "reward.band_ramp", "status": "PLACEHOLDER",
+          "reason": "The ramp is DECIDED; its width is not in the register. From REWARD_DESIGN_20261110 section 4.2: the ramp below the visibility threshold spans half of that threshold."
+        },
+        "tier_edge_fraction": {
+          "value": 0.25, "register_id": "reward.band_ramp", "status": "PLACEHOLDER",
+          "reason": "The ramp is DECIDED; its width is not in the register. Session reading: the ramp at an amount-word edge spans a quarter of that edge's own value (the 10 Nov design used a quarter of the tier's width, which is 5.75 lightness units wide for 'a lot')."
+        },
+        "plausible_edge_fraction": {
+          "value": 0.25, "register_id": "reward.band_ramp", "status": "PLACEHOLDER",
+          "reason": "The ramp is DECIDED; its width is not in the register. From REWARD_DESIGN_20261110 section 4.2: the overshoot ramp spans a quarter of the plausible cap."
+        }
+      },
+      "attribute_kind": {
+        "value": {
+          "lightness": "dL", "band_luminance": "dL", "black_point": "dL", "white_point": "dL",
+          "contrast": "contrast", "dehaze": "contrast",
+          "warmth": "cast", "tint": "cast",
+          "chroma": "chroma", "band_saturation": "chroma",
+          "band_hue": "hue",
+          "clarity": "local", "texture": "local",
+          "sharpness": "hf", "grain": "hf", "noise": "hf", "colour_noise": "hf",
+          "vignette": "vignette"
+        },
+        "register_id": null, "status": "PLACEHOLDER",
+        "reason": "Which scale a check on each kind of change uses. Copied from the labeling code's own table (measured_sheet.MEASURE, branch claude/editor-labels-20261115) so a check reads the measure the label was written from. A kind of change missing here (black and white, a named tint) gets no measured check. The register has no item for it."
+      },
+      "scales": {
+        "dL": {
+          "visible": {"value": 1.5, "register_id": "reward.visible", "status": "PLACEHOLDER", "note": "Lightness, L* units."},
+          "t1": {"value": 4.0, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER",
+                 "note": "Edge between 'a little' and 'somewhat'. The labels' size words were assigned with this edge (checked on 30,000 RL note plans). Measured alternative: 5.4 (reward.amount_tiers_measured)."},
+          "t2": {"value": 8.0, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER",
+                 "note": "Edge between 'somewhat' and 'a lot'. Measured alternative: 11.5 (reward.amount_tiers_measured)."},
+          "plausible": {"value": 31.0, "register_id": "reward.amount_tiers_measured", "status": "MEASURED",
+                        "note": "Overshoot cap, the 97.5th percentile of real edits. The placeholder in the old code was 25 (reward.amount_tiers)."}
+        },
+        "cast": {
+          "visible": {"value": 1.5, "register_id": "reward.visible", "status": "PLACEHOLDER", "note": "Colour cast, a* or b* units."},
+          "t1": {"value": 4.0, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER", "note": "Measured alternative: 4.9."},
+          "t2": {"value": 8.0, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER", "note": "Measured alternative: 10.4."},
+          "plausible": {"value": 36.0, "register_id": "reward.amount_tiers_measured", "status": "MEASURED", "note": "Old code: 20."}
+        },
+        "chroma": {
+          "visible": {"value": 0.08, "register_id": "reward.visible", "status": "PLACEHOLDER", "note": "Colourfulness, relative change (0.08 = 8%)."},
+          "t1": {"value": 0.2, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER", "note": "Measured alternative: 0.27."},
+          "t2": {"value": 0.4, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER", "note": "Measured alternative: 0.60."},
+          "plausible": {"value": 1.9, "register_id": "reward.amount_tiers_measured", "status": "MEASURED", "note": "Old code: 1.00."}
+        },
+        "contrast": {
+          "visible": {"value": 0.05, "register_id": "reward.visible", "status": "PLACEHOLDER", "note": "Contrast, relative change (0.05 = 5%)."},
+          "t1": {"value": 0.12, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER", "note": "Measured alternative: 0.115."},
+          "t2": {"value": 0.25, "register_id": "reward.amount_tiers", "status": "PLACEHOLDER", "note": "Measured alternative: 0.23."},
+          "plausible": {"value": 0.9, "register_id": "reward.amount_tiers_measured", "status": "MEASURED", "note": "Old code: 0.60."}
+        },
+        "vignette": {
+          "visible": {"value": 2.0, "register_id": "reward.visible", "status": "PLACEHOLDER", "note": "Edge minus centre lightness shift, L* units."},
+          "t1": {"value": 5.0, "register_id": null, "status": "PLACEHOLDER",
+                 "reason": "Not in the register. First guess of REWARD_DESIGN_20261110 section 4.3, the value the labeling code used."},
+          "t2": {"value": 10.0, "register_id": null, "status": "PLACEHOLDER", "reason": "As t1."},
+          "plausible": {"value": 20.0, "register_id": null, "status": "PLACEHOLDER", "reason": "As t1. Never measured."}
+        },
+        "hue": {
+          "visible": {"value": 5.0, "register_id": null, "status": "PLACEHOLDER",
+                      "reason": "Hue shift of one colour, degrees. Not in reward.visible. First guess of REWARD_DESIGN_20261110 section 4.3, the value the labeling code used."},
+          "t1": {"value": 12.0, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible."},
+          "t2": {"value": 25.0, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible."},
+          "plausible": {"value": 60.0, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible. Never measured."}
+        },
+        "local": {
+          "visible": {"value": 0.05, "register_id": null, "status": "PLACEHOLDER",
+                      "reason": "Clarity and texture, relative change of local contrast. Only old clause-list requests name these. Not in the register; the labeling code's bound."},
+          "t1": {"value": 0.12, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible."},
+          "t2": {"value": 0.25, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible."},
+          "plausible": {"value": null, "register_id": null, "status": "PLACEHOLDER",
+                        "reason": "No overshoot cap exists anywhere for this kind of change; null means none is applied."}
+        },
+        "hf": {
+          "visible": {"value": 0.1, "register_id": null, "status": "PLACEHOLDER",
+                      "reason": "Sharpness, grain and noise, relative change of fine detail. Only old clause-list requests name these. Not in the register; the labeling code's own guess."},
+          "t1": {"value": 0.25, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible."},
+          "t2": {"value": 0.5, "register_id": null, "status": "PLACEHOLDER", "reason": "As visible."},
+          "plausible": {"value": null, "register_id": null, "status": "PLACEHOLDER",
+                        "reason": "No overshoot cap exists anywhere for this kind of change; null means none is applied."}
+        }
+      }
+    },
+    "similarity": {
+      "metric_weight": {
+        "value": {"ciede2000": 0.5, "flip": 0.25, "lpips": 0.25},
+        "register_id": "reward.metric_mix", "status": "PLACEHOLDER",
+        "note": "D = sum of weight x distance / scale. A metric with weight 0 need not be measured."
+      },
+      "metric_scale": {
+        "value": {"ciede2000": 4.0, "flip": 0.12, "lpips": 0.15},
+        "register_id": "reward.metric_scales", "status": "PLACEHOLDER",
+        "note": "D = 1 is meant to be how far the SFT editor's most likely edit typically lands from the Lightroom final. To be measured in the no-update step (reward.scales_against_lightroom_final)."
+      }
+    },
+    "gate2": {
+      "strict_midpoint": {
+        "value": 1.0, "register_id": "reward.gate2_strict", "status": "PLACEHOLDER",
+        "note": "Pinning 1: the similarity gate is half open at this D."
+      },
+      "loose_midpoint": {
+        "value": 3.0, "register_id": "reward.gate2_loose", "status": "PLACEHOLDER",
+        "note": "Pinning 0 and open requests: the gate is half open at this D."
+      },
+      "smoothness": {
+        "value": 0.25, "register_id": "reward.gate2_smoothness", "status": "PLACEHOLDER",
+        "note": "The gate goes from 88% to 12% open across one unit of D."
+      },
+      "general_uses_loose_window": {
+        "value": true, "register_id": "reward.gate2_general", "status": "PROPOSAL",
+        "note": "General requests get the loose window whatever their pinning. false: the window follows pinning as for specific requests."
+      }
+    },
+    "quality": {
+      "unchanged_value": {
+        "value": 0.5, "register_id": "reward.quality_scale", "status": "PLACEHOLDER",
+        "note": "Q of a result Cwupid scores the same as the untouched photo."
+      },
+      "full_gain": {
+        "value": 0.35, "register_id": "reward.quality_scale", "status": "PLACEHOLDER",
+        "note": "Quality gain, in z units, at which Q reaches 1. To be the 75th percentile of the gain of people's own edits."
+      },
+      "part_weight": {
+        "value": {"aesthetic_appeal": 0.5, "para_look": 0.5},
+        "register_id": "reward.quality_score", "status": "DECIDED",
+        "note": "Adopted 'for now' on 18 Nov: the plain mean of the Aesthetic Appeal composite's gain and PARA look's gain."
+      },
+      "part_outputs": {
+        "value": {
+          "aesthetic_appeal": ["ava", "para_aesthetic", "tad66k"],
+          "para_look": ["para_aesthetic", "para_colour", "para_light", "para_quality"]
+        },
+        "register_id": "reward.quality_score", "status": "DECIDED",
+        "note": "Each part is the plain mean of these Cwupid outputs after standardizing. No PortraitCraft output (reward.quality_no_portraitcraft)."
+      }
+    },
+    "weights": {
+      "specific": {
+        "similarity": {
+          "value": {"at_pinning_0": 0.2, "at_pinning_1": 0.6},
+          "register_id": "reward.w.specific", "status": "PROPOSAL",
+          "note": "Shares of v, the part of u that is not the judge's. Linear in pinning between the two ends (reward.similarity_follows_pinning, DECIDED)."
+        },
+        "measured_effect": {
+          "value": {"at_pinning_0": 0.35, "at_pinning_1": 0.25},
+          "register_id": "reward.w.specific", "status": "PROPOSAL"
+        },
+        "quality": {
+          "value": {"at_pinning_0": 0.45, "at_pinning_1": 0.15},
+          "register_id": "reward.w.specific", "status": "PROPOSAL"
+        }
+      },
+      "general": {
+        "similarity": {
+          "value": {"at_pinning_0": 0.0, "at_pinning_1": 0.0},
+          "register_id": "reward.w.general", "status": "PROPOSAL",
+          "note": "Similarity is a gate only for general requests."
+        },
+        "measured_effect": {
+          "value": {"at_pinning_0": 0.45, "at_pinning_1": 0.45},
+          "register_id": "reward.w.general", "status": "PROPOSAL"
+        },
+        "quality": {
+          "value": {"at_pinning_0": 0.55, "at_pinning_1": 0.55},
+          "register_id": "reward.w.general", "status": "PROPOSAL"
+        }
+      },
+      "open": {
+        "similarity": {
+          "value": {"at_pinning_0": 0.0, "at_pinning_1": 0.0},
+          "register_id": "reward.open_rule", "status": "DECIDED",
+          "note": "No similarity weight; similarity is the loose gate only."
+        },
+        "measured_effect": {
+          "value": {"at_pinning_0": 0.0, "at_pinning_1": 0.0},
+          "register_id": "reward.w.open", "status": "DECIDED"
+        },
+        "quality": {
+          "value": {"at_pinning_0": 1.0, "at_pinning_1": 1.0},
+          "register_id": "reward.w.open", "status": "DECIDED",
+          "note": "Open requests: quality only, behind the loose similarity gate."
+        }
+      }
+    },
+    "judge": {
+      "counts_for_role": {
+        "specific": {
+          "value": true, "register_id": "reward.judge_qualified", "status": "DECIDED",
+          "note": "The rule is DECIDED (20 Nov). H1b met it for specific requests at 90.20% (judge.topup_frozen_results, MEASURED)."
+        },
+        "general": {
+          "value": false, "register_id": "reward.judge_qualified", "status": "DECIDED",
+          "note": "H1b missed the rule for general requests at 85.99% (judge.topup_frozen_results, MEASURED), so its score is left out for them."
+        },
+        "open": {
+          "value": false, "register_id": "reward.open_rule", "status": "DECIDED",
+          "note": "Judge weight 0 until it qualifies on open requests. It has never seen one."
+        }
+      },
+      "weight": {
+        "specific": {
+          "value": 0.35, "register_id": "reward.judge_weights", "status": "PROPOSAL",
+          "note": "wJ in u = (1 - wJ) x v + wJ x J. To be set after the no-update step shows the judge's grades on the editor's own outputs (reward.judge_share_timing, DECIDED)."
+        },
+        "general": {
+          "value": 0.15, "register_id": "reward.judge_weights", "status": "PROPOSAL",
+          "note": "Not in use while the judge does not count for general requests."
+        },
+        "open": {
+          "value": 0.0, "register_id": "reward.open_rule", "status": "DECIDED"
+        }
+      },
+      "weight_cap": {
+        "value": 0.5, "register_id": "reward.judge_weight_cap", "status": "PLACEHOLDER",
+        "note": "The judge's weight is never above this."
+      },
+      "level_range": {
+        "value": {"lowest": 1.0, "highest": 5.0}, "register_id": "judge.level_numbers", "status": "DECIDED-BUNDLE",
+        "note": "H1b's graded output: 1 is unedited or everything reversed, 5 is the person's edit. A grade outside this range is refused."
+      },
+      "score_zero_at_level": {
+        "value": 2.0, "register_id": "reward.judge_score", "status": "PROPOSAL",
+        "note": "The judge's score J is 0 at this level or below."
+      },
+      "score_one_at_level": {
+        "value": 4.0, "register_id": "reward.judge_score", "status": "PROPOSAL",
+        "note": "J is 1 at this level or above, linear between."
+      },
+      "quality_closed_at_level": {
+        "value": 2.0, "register_id": "reward.judge_blocks_quality", "status": "PROPOSAL",
+        "note": "Where the judge counts, the quality bonus is closed at this level or below."
+      },
+      "quality_open_from_level": {
+        "value": 3.0, "register_id": "reward.judge_blocks_quality", "status": "PROPOSAL",
+        "note": "Fully open from this level. Session reading: linear between the two levels, since H1b's grade is continuous and the register gives only the two ends."
+      }
+    },
+    "similarity_only_mode": {
+      "c_value": {
+        "value": 1.0, "register_id": null, "status": "PLACEHOLDER",
+        "reason": "The proposal (section 4.11) says rung A uses a 'similarity-only reward' and does not say what the band term is. Session reading: no measured check is applied in this mode, so c is what a request with no critical check gets (1), and a valid result scores 2 + F. Set 0 for 1 + F."
+      }
+    },
+    "nothing_named_rules": {
+      "closer_than_untouched": {
+        "enabled": {
+          "value": false, "register_id": null, "status": "PROPOSAL",
+          "reason": "Candidate rule (a) of RL_PROPOSAL_DRAFT_20261125 section 4.8, off until the owner decides on the no-update evidence (rl.pilot). On: a request with no measured check is paid the quality bonus only when the result is closer to the Lightroom final than the untouched photo is."
+        }
+      },
+      "min_visible_change": {
+        "enabled": {
+          "value": false, "register_id": null, "status": "PROPOSAL",
+          "reason": "Candidate rule (b) of RL_PROPOSAL_DRAFT_20261125 section 4.8, off until the owner decides on the no-update evidence (rl.pilot). On: a request with no measured check needs a visible change of the whole picture."
+        },
+        "kinds": {
+          "value": ["dL", "cast", "chroma", "contrast"], "register_id": null, "status": "PLACEHOLDER",
+          "reason": "Which whole-picture measures can show the change; one reaching its 'visible' threshold (checks.scales, reward.visible) is enough. Session reading: the proposal names the thresholds, not the measures."
+        },
+        "acts_as": {
+          "value": "critical_check", "register_id": null, "status": "PLACEHOLDER",
+          "reason": "The proposal does not say what a result with no visible change loses. Session reading: it fails a critical check (drops to the 1-to-2 band and loses the quality bonus). Alternative 'quality_gate': it only loses the quality bonus."
+        }
+      }
+    }
+  }
+}

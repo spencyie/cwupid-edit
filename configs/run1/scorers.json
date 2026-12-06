@@ -1,0 +1,10 @@
+{
+ "judge": {
+  "judge": "assets/weights/judge/JUDGE.pt",
+  "model_dir": "assets/qwen3.5-4b",
+  "pin_dir": "assets/qwen3.5-4b-pin",
+  "fla_path": null,
+  "device": "cuda:0",
+  "batch": 32
+ }
+}

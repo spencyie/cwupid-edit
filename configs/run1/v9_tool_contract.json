@@ -1,0 +1,3267 @@
+{
+  "schema": "policy-tools-contract/4",
+  "version": "policy-tools/20261023-v8-guarded",
+  "policy_contract": "policy-actions/20261025-v9-original-local-colour",
+  "executor_identity": {
+    "contract_version": "action_units_v2/1",
+    "executor_version": "policy-renderer/20261025-v9-original-local-colour",
+    "executor_bundle_sha256": "ce8b7f1d29fe573670dcb8c0267c163a9d772960cda7a1e1cbd15f00ff7255e6",
+    "preprocess_sha256": "79e20d0bf7ae7f309b085e7a6babf5be1174b6a86590957a8d02cb8b3bccc547",
+    "action_order_sha256": "1a81a9be657642c4a9cb52cb93b08fee219740b9b9d54c5e04ebdffee186480f",
+    "resolution_policy_sha256": "28988d43d8a45ec018e490e5a9498d21084381bf049dd1ab7e664e52b4b1e3a0",
+    "mask_policy_sha256": "53caed61571650cad8dd083735ad2803e830d20c71cc1909a1c8ea53f345007d",
+    "calibration_sha256": null,
+    "canonical_context_long_edge": 512,
+    "tool_versions": {
+      "dehaze": "algorithmic-dehaze/20261023-color-plane-v2",
+      "clarity": "algorithmic-clarity/20261022-canonical-v2"
+    },
+    "legacy_op_order": [
+      "warp",
+      "wb",
+      "look",
+      "calibration",
+      "exposure",
+      "contrast",
+      "highlights",
+      "shadows",
+      "whites",
+      "blacks",
+      "texture",
+      "vibsat",
+      "curves",
+      "hsl",
+      "bw",
+      "grade",
+      "nr_luminance",
+      "nr_colour",
+      "sharpen",
+      "vignette",
+      "grain",
+      "blur"
+    ],
+    "new_tool_order": [
+      "dehaze",
+      "clarity"
+    ],
+    "target_execution_order": [
+      null
+    ],
+    "resolution_policy": {
+      "context_version": "canonical-workframe/20261022-v2",
+      "canonical": 512,
+      "export": "projected_headroom_aligned",
+      "source_bound": true
+    },
+    "preprocessing": {
+      "color": "oriented 8-bit sRGB float32[0,1]",
+      "decode_version": "training-source-decode/20261023-srgb-v1",
+      "decode_code_sha256": "62bb641f06ce0254b1900327b1d23ef800d9ae0178d0691981b0c58d80eb4465",
+      "canonical_long_edge": 512,
+      "resize": "area down/cubic up, aspect-rounded, source-bound CanonicalWorkframe",
+      "geometry": "explicit EXIF and ICC conversion at byte input; no implicit crop"
+    },
+    "bundle_manifest": {
+      "code": {
+        "jpath_masks_eval.py": "ebd8fa066abf166a409ba447e6d076a9391548d00d9bdd2be89830c1e045a4ab",
+        "sft_manifest.py": "bbfbc0eb043dac777c8c88ab85ae7675cb95ae3a9293ffb5573383da2f1bb153",
+        "test_geometry.py": "c3bc8071496cd29ad36e389ca923695103f6fedcb064df6c64276e573a25e69d",
+        "jpath_ident.py": "1badddb37da14014e4fe6aff459217833cc92550684c4db107c089f8a222c502",
+        "algorithmic_tools_20261022/dehaze/__init__.py": "d1fa81b5a67e6b6c80c367ce8a95b74d270370b9fec38927fae70575ee1fd66a",
+        "tone_shadows_structured_score.py": "9152a5db6275c6f01198355595b56b7f4019acb5952d9100ec6b99b04d88f1d9",
+        "range_v4/development.py": "eac3a420c4b7890c1f7945d2f0339d66a22914e4793a4e2ab36a26c59f644516",
+        "range_v4/verify_capture.py": "1287a8f4700afa3babbf2e621cb0b2060a334661cd6bcf9190a3c94bc0c30b0a",
+        "tone_check3.py": "4e6e296902b8b59cbe2afc3a43af861c546693a8cf42dd6f367a8011fcfe9663",
+        "algorithmic_tools_20261022/resolution_v2/aligned_projection.py": "63bad4a70a6346f18c9ed1af1b96545461ef773067811ff8bde3956f9a3fb2e0",
+        "algorithmic_tools_20261022/dehaze/trial_v2.py": "7b4d7025a03ff286188a2f018ea3f54b622b6d9c0c5accb8c71d69b96da79d5d",
+        "policy_masks_v3.py": "dbe5395db17f060018a3192e9ea08975f234689af2ee7c8d3622496fb508d9ef",
+        "icc_srgb.py": "a8ada9b2fea101e638c7067301f7fedd4f98d776e60e8d5bc914b21c49abe69a",
+        "rl_fix_sheets.py": "9aa30606e4e6b589c36496ee1702df82162f1269b5eb55d276448ecb1b14e0b4",
+        "sft_manifest_scope_filter.py": "b7d3beb2d1b27aa63f3ea3a5baa74f80c8d9318de4b4f98da17da12af4135f29",
+        "algorithmic_tools_20261022/colored_v2/planes.py": "cea7b22b5ce1431c0ca9026bfd40e0120e1c92634fdb2a8fd789abcb9af02848",
+        "jpath_fast_vignette.py": "0233242d8cb0ca9147ca82c438f073a953ff5023444be33c67450e9fdbbbf6a9",
+        "algorithmic_tools_20261022/dehaze/preview.py": "d61d6554220f5bfccfa3ef224f9cc5707ac551dcaacf02777bff25aa3390e769",
+        "tone_shadows_structured_panels.py": "27086116943ef25119644fb27fea3720e3939ab14090a2bf6ad204891bcb6fdd",
+        "jpath_fast.py": "aff6e467d11737e58ac6b679bb96358306d672747bff9910301068fd3d179e6f",
+        "xm_visual_review.py": "95024c47ddc38093758f730ea08e0478f380e98ed0ea6bcbdfcb3bc797c3bf4d",
+        "ai_mask_tables.py": "984c60438a6ebf39aea9c65b3fe1f5129bb2ad51c171513f5d6394bbe9cba01d",
+        "mask_backup.py": "d463097ded4e33ca88db47ae1601a17e1518bb633746c8aac286d34eb650aa3d",
+        "s3_dzstruct.py": "7167191f05f46a6282cce90c838acd94b0123b7e026f87dd2eb5baebcde9dade",
+        "training_scope.py": "a43e6d2e99e8f650a147a209573a82331f6a34fa53ef505d932fa8c89623a63a",
+        "range_v4/probe_analysis.py": "0420b0b2de4d119508749b86c33f108bd3f3bd87d09d2b0fb68622a04d334e0f",
+        "masked_freeze.py": "52f0bd23efb3286e614651fc6849800c457f78c258e4da12da96fafd01315b8c",
+        "range_v4/transform_diagnostics.py": "7480aaa758097d756e055658f3371731e741ab297f389a06e44425c240191a14",
+        "range_v4/geometry.py": "57c376b704b62d004631a4e9d78ef0b2780b4a6476b41d877166fa2d457ff10e",
+        "range_masks_v2.py": "9cffd07b54edc785fcf1a0f9757d26f47c133cca5412f596ad74a184782206ca",
+        "algorithmic_tools_20261022/dehaze/operators.py": "1ac46345bd2f5d26447af5833605a69a640d176d85976848d115d36269e3e170",
+        "rl_probe_cf.py": "0affe714f344805ae7aa2892a5ea9bdd86497ca687a988436a9c1568587e0985",
+        "range_v4/visualise.py": "88666f14d7aff1e805a2ec8dbbf00d5e40d22acdfe9de2d041f6558c11557a31",
+        "s3_why.py": "fac9d49aafe5d3028508fb7544530d8c9ef15c6cdbcecd13dc67ce778580091c",
+        "algorithmic_tools_20261022/__init__.py": "8a30e681c41b1d7e46ec8d223ae0a4f1aea8804f018981d10efd2eb5898f5dac",
+        "algorithmic_tools_20261022/resolution_v2/run_actual_core_exports.py": "794d4b0c44c172ea7c1482c6b11af7262f4c2f5e2ff0c94f58c50cfae4d50116",
+        "range_v4/aligned_benchmark.py": "64ebbc3f93e7a1b83719ee82bc6c24e5e9a09a1f9c66299d67eafcaad126e8b4",
+        "range_v4/fit.py": "9212572ba0025a35c6de82e6e2890d0245c5f30a188ff9af94c2c371d4ee7cd9",
+        "sharpen.py": "a530388cf76606cb47bca87351751097dd8a779ebde7c40f41d9556862c6e20a",
+        "looks.py": "943e8175decac999e9294c6ad0086bd0d5ba6a076df1b8138fa34341116c9b68",
+        "policy_seed_v3.py": "4cbb78c34bd6219ea7894376940d046e992828306910a1afa3cf5cd3cb9abe03",
+        "range_v4/identity_analysis.py": "c8b46abc3b65b0dc2638a1302f1cb4b611d6c4065595b85885d56df371c205b7",
+        "rl_probe.py": "fba0c7ee5ac57444bdc3ab7dc6d0cbb80445543966dd82da09732dba1ea7c5f5",
+        "test_range_masks.py": "bd68ae5f01e101f1f83c3e0ff07756870b3d78a93dfb539124fa6b39a01dc179",
+        "training_relabel.py": "fdc65da33a18c18f98ec25580b3aa2a43e009d7d5b258e41cccafa2306492866",
+        "range_v4/plot_identity.py": "be7c61f7a4dc9fd40df744e229490b8b7f92938997a1d3d319291d4a6e6bf622",
+        "test_sft_manifest_transport.py": "348cfc8e5d01c8620e7f4e06f8be25ee9c1a13e2a1475b584cfd31dbfbd8e142",
+        "jpath_fast_teacher.py": "448cc8ecff1d803a5a39c300b6d9ae9ea1a9206bd5b84f124ecc73494633fdd9",
+        "jpath_fast_fit.py": "78c290036823a5db563c1578ba3142889745ae1c44840b3734f25251e91ef518",
+        "range_decode.py": "3fb5c5e29bbb66e0fcfb41308d82c7b827049dfbeb72a3a78dd22a7f1ed9242b",
+        "jpath_fast_data.py": "4cd684a1636553e029d1b0be736ac8cc714ab5e33633c1b420de983d2ca845fc",
+        "sft_manifest_burner.py": "cb5d19266acc4a5124b5ba84167cdbc92b7309c7cca906e8f3044187447ddbd4",
+        "range_v4/normalization_initial.py": "b757084e56916c7a71e21ceb48b8c1092ff779ea88448597c5b4810c39668adf",
+        "test_sft_manifest.py": "fb333b17ffe8ccd99219bc7a71eaded0f2245f6da92a615273fa10d27f68ea8e",
+        "final_vs_lightroom.py": "4d8772f227124ceb98024418807b8e8a44610adbea5960e3f9285cc64fcef574",
+        "algorithmic_tools_20261022/colored_v2/dehaze_v2.py": "56aabb942f11584d37df37867f8317642f34768a8b238a024b8a00507656518d",
+        "algorithmic_tools_20261022/clarity/run_trials.py": "669b0c0d8042da9bd5443395eb931333ca69cbe1a90b997457332bb663c83b88",
+        "algorithmic_tools_20261022/masked_export_v3/__init__.py": "bb0e9f09f97e1db1b79e9d5f305441a16b77e7519a64ff66960e978b41a3fe4e",
+        "jpath_dev_ladder.py": "1e1f57d823b3a3284c673c90ec1f883cb53c4af96336c18cca790813c0344a7e",
+        "tone_net.py": "72e1a3165bce6dbaeb8c34357cd7fbf2a1f83d30fb55d53ce10dd1e44e6ffb15",
+        "tone_shadows_dense.py": "e53da2036920dc770d8be3c7e3571637655913f79299643c430a0faad9e5739a",
+        "tone_shadows_scene_audit.py": "b1e45b78338cf28b840445ea0da6ec67a5dab03426103900d04b605fe002f005",
+        "range_v4/normalization.py": "645db7f8a820b7624152d09d076c2100b5a3b43ef1f447e7a3075c2167613cc4",
+        "algorithmic_tools_20261022/masked_export_v3/run_native_local_trials.py": "f127b9eb68371792e2e8fe91fc0ddbb422ab9fa0d2f7fd8d0918c5578efe7f3a",
+        "range_visualise.py": "264fc4dd92f0e44277293b5a63e91f944a2a09f132e6363a6132f5d921d387a9",
+        "fit_tone_ops3.py": "1c06bd91f332c0dbfbd2ce72b92d9a50ab38b28c002fbead5d81b94f7c06b28d",
+        "heal_coverage.py": "7960e330ce54a143940b42d25d2512a1175dc94a7b5f3568ae76b4db85be06d7",
+        "jpath_looks.py": "1433dc8710eb0e02b40a9fede37da413ff8ac416c27e13ff6d5f545effd3cc85",
+        "operator_check.py": "a4462031146e36e1e3363aa4e2b1d0b2d7fbc4ef21969186e7c3fb3f61a0b6f2",
+        "fit_dehaze.py": "5d51d587b27645c5abb014c1c4d876c27bacbb746858f5a60a8e6c4ad38698aa",
+        "rl_fix_eval.py": "2d6fd7eae46366f6beb788bcb5794c9a1c5d7904d2d36ac5969d6cb94abe8f87",
+        "test_whole_recipe_check.py": "fe1af06927a8c4d463c8000d3c97ddd88dbca56bbe710650fcb63b60d4fb1e4b",
+        "jpath_batch.py": "282a510012bea6aaed426aa44f50a7bffdcfa884e6f50b64b58a62dc58e6ef3d",
+        "tone_shadows_refine.py": "775a268bfff0fddd6c8212e4f8d6fd83656fd57d56be86cf0fc08ce5ad8d680d",
+        "jpath_fit.py": "7e05c5eef4c39b069e7228045abf0678c29263db945e3adab47e6e076a7eb8a9",
+        "lensblur_sweep.py": "9b1419ec00dc47397052d46b437ecb4d87e6903ec4c73e7daaa86eaf51328a47",
+        "range_v4/smoothing_diagnostics.py": "8e40ddbf444ac5050a4983250a53205fe7d9b92cd54f3d285014515b9c3394ee",
+        "analyze_operators.py": "d56a0efe63810a967beaacdc650665bc9afef78d88e2aff7abb0ca47c2f55292",
+        "jpath_looks_census.py": "873f67501dd604212f58ca1beca0125a317e9b4b037662c35d4589f1b5829ff2",
+        "test_xm_colour.py": "cbe287ea75ec23a2ba2d4d4736b0b7624ce1f378f16521c5777d1ae7932b145c",
+        "algorithmic_tools_20261022/dehaze/preview_alternatives.py": "c4a1b019977c624e1a176ee95a91e5ffddb150048ebfe1a0e3ba43398fd352c6",
+        "test_jpath_looks.py": "51ecda73030bcd832b1934a60c73313e8a553c86649f6de5a1ac91cfd3b33396",
+        "recipe_renderer.py": "0fc417cbbbc054d9c9ed4bd62d186b28889c6b6cb23d55f30a3b9d9f0a3f5577",
+        "profile_phone_check.py": "a3697a550d66dccf7b4e3d74ee430f1d772c19b8626ceffe4e1c21861f06a977",
+        "jpath_rank_check.py": "e42ef97380a4c9bcba0414410ff6b817176bb57528f120647625451593116ada",
+        "s3_smem.py": "18fab71b430494d344d974bfe714a804ecef4971dde135720afec774431f23ab",
+        "curves.py": "e77ff57d9c1fb51cafa32fd3e8a8dfbdb9f8319b50cb8716b8b8d0a955d5f8cd",
+        "jpath_fast_distil.py": "8749170eea54f845f7ca75601147e13a7a4d7232c464e2fcd9ef40125b2b0eba",
+        "radial_lr_check.py": "e7383ecf480056eabafa888e59b29a30f99169f106a7f9752ef450c90675750b",
+        "tone_shadows_refine_score.py": "ecab2fcc126c53c20ddd3f27a5cb425440e3f0baa664e87c13f521adf308353e",
+        "mask_check.py": "0173ebfd9a70764f8bf1a178ed15ec8913686aa7a5e584831de57a90076fc2f0",
+        "whole_recipe_lightroom.py": "cd7e6ca2a71a15e352f4b27c5700aabc229d101f5b8c0050eda948d9033a81e2",
+        "mask_census.py": "e2c768fa33bc9a26a16a1334c7167bd3a4ca9f6574721a13d05b44c786ccd82b",
+        "fit_tone_ops2.py": "1e2dace5b5e4d0d76537c295e86e299dc493cf83892db660a7f96449ba956c85",
+        "range_training_diagnostic.py": "f4adf0204ca856120734fe8e6a39a3359c0a894712d89b3821c1f345f86b4458",
+        "algorithmic_tools_20261022/masked_export_v3/run_photo_trials.py": "e3fe0bb882782fd4e10463de7f0e3e352cfa066640eabee3a7e37e3f46e15dec",
+        "xtools_data.py": "357c2975f88977ab6961ed43aa3043ed25d5bbfcd1edcd901da3e7911f49d914",
+        "profile_std_check.py": "4e2f8a10e218e0bb24af588c0aa802bac31e27b18eebcdb8dec9f807497518ec",
+        "range_v4/audit_sources.py": "18318fbf7ed6bbd7b5d6ff8681c44d79a37647491da6492969102d7d8a7b0b11",
+        "algorithmic_tools_20261022/masked_export_v3/layers.py": "1f6821bf8139b0d76294781aa83e699a67ea51afabb629f6227d0e238ef8d036",
+        "range_v4/control_alignment.py": "fe9887ee6ba229b1be51dfa0bb5d0fe8630b51f50ab756d9aed708d352061b1c",
+        "eval_analytic.py": "f75450ea31916c7e448177b17c32041413ba7f251b67f83b10aac9676303dea1",
+        "jpath_fit_final.py": "84127f588f87201ad70267af440cd36a512b09e412919ecbba2bb5107ceb3c77",
+        "fetch_profile_cases.py": "01982e1164a31d6e51ebeecd8bd50ac0b8f044932c6609b16c05f9eaa57c7b7d",
+        "tone_cm_summarize.py": "59eabc2bfc95fa801da81ab14827e62ecf52941bcd3e2d9e76ea83c854b560b7",
+        "algorithmic_tools_20261022/colored_v2/__init__.py": "7e07052a94143feb46c5455f94af05d1b119b60889887776905534ad500427ec",
+        "charts.py": "05517d2aa6421919a0379e4db0899800c2ee29ac37204b5f14da8a18425475c5",
+        "profile_check.py": "aaf2046db84df38fa30305a85df6b5a9fe87cf6a31f2233876f7b404e5103458",
+        "algorithmic_tools_20261022/clarity/validate_frozen.py": "a36ab0f9fe1e789d7d94858285caf36307a9882f66352b7b29e0d1fb6d14f9ab",
+        "range_check.py": "088343ada9543cb6da566db7c5258e267298b402fc4d38c66e8ce8b5f8331505",
+        "range_masks_v4.py": "5e06024013018e651231a1587691df9758cbc092b2f368b00ad676bd77187b3f",
+        "tone_check4.py": "4e95d33c70e8d8a7bacf48f0c81f267032b3c995140918d76c6c917ba0771d97",
+        "jpath_tone_stack.py": "3b32381d7dc920ba084d3995e4091da998a6662fc43b24508dbb6df4dfc057e8",
+        "s3_dev.py": "0097d20fe39898f10762fa3dbc9affd0520140eb903e2d6f0009d2978a2cf4c7",
+        "tone_check2.py": "ff0d377fcb0a237926f0d6928707fe47a8540996c44b8b56ac479ef78a9db98c",
+        "whole_recipe_freeze.py": "e5a452fd1a41867da6b9e4de797456172e6fc1c828fdd4d6797ace0804a14bfb",
+        "xm_burner_run.py": "025e77ebfa89635a6fc64c1151e06a735ea7b03de4c357ee76a7e558e4496b2f",
+        "range_v4/inverse_metadata_diagnostics.py": "16800fd0c71c45226467787b42cb65ce2a35bb46a5053e9f94b7d0cada7122de",
+        "algorithmic_tools_20261022/dehaze/check_scaling_and_adapter.py": "cfe57c6f1be4620fa27fbed4a2f04711ed6d52bc4675cc7601f8e6d419cfcda3",
+        "range_v4/relocate_retired_v3.py": "1ae106cb57430c9ff25a8504211b7193a96ab2dae9ccf05af8f3fba96871b664",
+        "algorithmic_tools_20261022/resolution_v2/clarity_v2.py": "f761a013890fa07e99739e79aa59c148b5c87700c83df96869f2891371ca2817",
+        "tone_shadows_response.py": "27049055532f8c38247d0692fcd80b6f7f3332fc86eb577f2ddc87ae752e8070",
+        "algorithmic_tools_20261022/masked_export_v3/check_contracts.py": "4f660b657ae876aec81c5e57307e3dc7087498198c95e6d50c927164a4a41052",
+        "mask_probes.py": "04282536404411cfe875743745444a3f9a2552af4fa383ca724cbf5bc80110e3",
+        "range_v4/visualise_failures.py": "43e3379c58db53df5dcd9941cad8b08ac9f3545a27d8e71be173c5f25a8fba38",
+        "range_v4/metadata_gain_diagnostics.py": "dbf60d726ac6c23e9c854a2a7a273191c9a3843d383b649fcfdbf3f4b3e304af",
+        "radial_model.py": "4fcdea37699ee319cffa524e76cb1ef1747933dd5f182ff1845a4c6aa42f6872",
+        "range_v4/fresh_benchmark.py": "96b35bc50af10edb41759a5b2f29344f5c90998fac1fc3cd1be848d63f0efac6",
+        "range_v4/image_io.py": "e443b600ac9a493828f4016983a4492a33b66fdb640ec7b6318814dced9cc3b8",
+        "tone_net_fresh.py": "9ce2997cd5766ed35cebaf41b69b549edc7b040ca74be4723b142fe23509ebd9",
+        "mask_stream_render.py": "2f827a233d9cce19ad6f268cadb33e07307b5a6ef02f89e5a6f01643ea3da7ba",
+        "policy_renderer_v3.py": "9bd5b5b348b44f2a19017908b378fb8f3956009288af0fa271cc3d6d9f94ec8a",
+        "range_v4/probes.py": "692956ad3dee1654450bedc9f02331a697443f0120d60d64c02405d4598332e4",
+        "jpath_tone_joint.py": "dac33d5aaa5b48844a1d3a62607e0f99887590e8783a9f80e9a67392056a9014",
+        "algorithmic_tools_20261022/masked_export_v3/native_local.py": "6e0aa8dbf23f3321a15ba2d2cc9c52fa93f4decffd3590f05e93ff0a951c2110",
+        "range_v4/fetch_fresh.py": "4f76bc2dcb75d06188905653eee8cf0386d6f533e7eaa55b39f09413f6122c35",
+        "range_v4/evaluate_aligned.py": "6a3d20274a31480ccd2cdcd6775407a6860eb3d35222b661e370298c74cf8a30",
+        "range_v4/tone_identification.py": "651f144a9f90ac7ab5edadf1046c206400cc32f78428affff6ea1b125bfd1e93",
+        "test_policy_renderer_v3.py": "bfcb4ea74f44e760ea7018ee03bba6783c1f13b4f943bd5fca27815e5b3ed542",
+        "tone_fresh_jpg_summarize.py": "e0afe8264e4c00384dbd643ac79e75e7efdc5af5c51f826302d235adebb8c3b4",
+        "algorithmic_tools_20261022/resolution_v2/headroom_projection.py": "7e9e7ad822e18fec54a7044ced4985170d1f366613730466904661a3b3724ea6",
+        "fit_tone_ops.py": "7490be56713327be77079d3e912673aa9029291376f3fffdd04f1ed357943021",
+        "range_v4/development_full.py": "c9d9057e65e18418739b55da5b1e1e7a794ba573812091f659af03f67b813157",
+        "s3_kernel.py": "2a09b25c047513e4b9e057a44203b44147db28cb7da40847d2f05894d23d555e",
+        "algorithmic_tools_20261022/resolution_v2/run_projection_trials.py": "9df061588444b150cd27048ae83a411c6bc40f08621a22d42d628835e566a458",
+        "training_renderer_io.py": "62bb641f06ce0254b1900327b1d23ef800d9ae0178d0691981b0c58d80eb4465",
+        "chart_prior.py": "b791fef1cebcad0afa2d0660622d2031b98c4e429c42db502569f59e116bef73",
+        "algorithmic_tools_20261022/resolution_v2/check_contracts.py": "be7b7f24300191b5ffc7224546a1ce51524ed7c07d98f695c0436baae6845335",
+        "test_training_renderer_v2.py": "c66266cf9893f9556fabce17587daace8519a109c092833c7c076e7fa48ece0d",
+        "tone_shadows_calibrate.py": "ed0063c042ba8e00379b6c36a7c796280cc4f6bc0987a4feedef30b2a876468f",
+        "dev2_identity.py": "cbb2efe78e1ec76614b5b17e2801c6563d47a555f86f06c61ab18b762e2e64f7",
+        "jpath_rank_score.py": "b5a336d010d82336816c589971bc4b06411e5b236a88c4b2759043a9f5469da7",
+        "tone_check.py": "bac22fbffa69e0c97a4a57e0b287bd59585ce6680ba7a90ffd48ceae8edd3719",
+        "tone_exp1_summarize.py": "dad0204bcbeb61a32194918292002869327f38a2dac94948eae98710ea389c92",
+        "range_report.py": "d078ca021a4dc1ac1c78102242a3956c884321e76c1f34b1b5ca49e27f44f93c",
+        "algorithmic_tools_20261022/__main__.py": "5343ea118cc858b9d1e6e7f1a8c5f7f37819193ff514f86efe8e475c9af0c6c7",
+        "tone_final.py": "bc23b08efda1ca633bfdd28a2c86fc347ae29125640fc62c8b3e5554eb50fe72",
+        "mask_diag.py": "a0adf52eecdd06fc6f4b2c7bcfcaef652245e6665813ea9bb776810d23ef3668",
+        "test_sft_manifest_finalize.py": "12d0be5400549c98eea9aae38c98ed1cc7ee2a1916959d0583cd207e10adceaf",
+        "jpath_ops.py": "5f26840759b7febd47607fac2128bea42d491ac06ed620dbd5d95092a3116160",
+        "range_v4/response_diagnostics.py": "bef361c9ca408f2e58c81551d20458d50dd34b101304f0865e736569208eb2c5",
+        "action_units_v2/contract.py": "e7d64055a986a6998ba2d1489fbd569371b379fb889e196cc31d9ffd1b9db443",
+        "local_xmp.py": "ef72eb48f42d939ba78f7ca586d986671aa8b5eb73a405831301f74503c838c6",
+        "test_radial_remap.py": "8dc018c6f30652b8cccd31b578cd5e2f1447ce37fc74f3a660b13b321662fcd0",
+        "algorithmic_tools_20261022/renderer.py": "da9ec308d25622f572dddad147dc328fd1d3213b3e99dd15d5fa5d4bc3eb2ca8",
+        "algorithmic_tools_20261022/masked_export_v3/verify_frozen_photo.py": "13f44eec7358aa522dd5f1dbf3ad18426755f62aaf20153883a7a6a3a4ba63b6",
+        "jpath_fast_eval.py": "535ca13076e4a0b03cc0f51f05e0d3db4c5dab0e1ff36acad6a959fc04afc91e",
+        "range_masks_v3.py": "b1bfdb89890edd71a63df2a340090b0bc328d0fa94ba914d5837708d1be262e7",
+        "range_v4/xyz_diagnostics.py": "bf59864538ec483b4250c56438fc51a3b43d098ba57bebec22b424c417eb7564",
+        "test_sft_label_audit.py": "b1285c4d6a8ac107e78e25a241d6d66760bd89d83e39374f90404554579250a1",
+        "jpath_order_check.py": "145e83845483caa999d8df7154a4766225e76b0d661fa77ae5ae533d1fe357d3",
+        "s3_capacity.py": "793142c50d2b527880a6289a46064c6e791117633d35830cc9b1ac44c38b738c",
+        "algorithmic_tools_20261022/resolution_v2/run_resolution_trials.py": "f271949a85f78ad9da6023b31694bf78054301aa5348f60f27df4bf3bc954806",
+        "algorithmic_tools_20261022/clarity/clarity.py": "203f2e1a5d1793e339e852aa9a8ea7dc2b8a2fb120ed6e551ff64cd23fa7b8ba",
+        "ai_mask_to_jpeg.py": "024c7cbe6df3855a444c0d8101dd934d92f3d65468d8a1cad9101834f5215e5e",
+        "tone_shadows_dense_audit.py": "6442ffc5151c94bc15810179f19eb17433ff3e05faadfaafb4f4c785b548f1ea",
+        "range_v4/identity_probes.py": "079797c1c4305d28b499decb0c11e1013ab76f921ca0ba461f0ab226962fbcce",
+        "action_units_v2/sidecar.py": "23d61074963c0eeb2d8411cb83c517ece0f0e84f0c5c45964e0da5dacd077c8f",
+        "algorithmic_tools_20261022/colored_v2/confidence_trial.py": "e25524948dd863430cb9300c6b38b85aef6fe62d89fe024c0f7f3a9c80e7f3f3",
+        "jpath_llf.py": "371ac2f83786824799c655543a252e5075505f6d5e0b6121703750818b49b882",
+        "algorithmic_tools_20261022/colored_v2/validate_frozen.py": "1694362b2309c86dee0e7161f332eedcaff41982a920dab8163f2121a16272ef",
+        "mask_check_manual_score.py": "f79dff0d0d6e914794da2e57b1ebd792f0872ed4be70b5129af838be33a71ab4",
+        "test_recipe_renderer.py": "8d6f0267906cb02e38af56acc64ba75a1556c8efab2da1d55d222075c7de285e",
+        "fit_point_ops.py": "b4f7172a4c260a16e69dfbed77ba203f48d6e1d5d722adecedf4d1ca45ace851",
+        "algorithmic_tools_20261022/dehaze/trial.py": "0c245676db43bb532c7c6dc01a7bb0f7cd133b9dccf123e768270a0f3b6632d2",
+        "test_jpath_tone_stack.py": "88353d881519b5d39949427f22f9ed7594a1a49fc2511c518a17488226fcbe26",
+        "tone_shadows_scene.py": "ab98158d48229f7bc0c36c1199ad6ab785f24588c53fa7706261e74f0ac574f5",
+        "wb_set7.py": "b2793b7a894288a9380f13d5e8cecb0a23693111422675575598c44c46899e9d",
+        "radial_convention.py": "c270ecbbc2087e4d404a90d26ad096c616e3c903d7038ee36536da8cdedcc436",
+        "xm_after_render.py": "4b270a773e1be76663999ecbd758bba921d26eab586b95102abddd36f951fb55",
+        "range_v4/acr3_diagnostics.py": "6fe5b0bd9472a323a4ac08a232a4f263c66e023b99ec0a4abe75687b29915550",
+        "sft_label_audit.py": "990c0dfc6feab2854f3cc77ff8eeb9cd958513de791e4707ea896be0a4f9ae7a",
+        "fit_profile_luts.py": "29b8105147c90a6d0571af49aab6c526d401c7251b8323c61233f009f9bb0add",
+        "test_policy_seed_v3.py": "bdab69d1eac7025aba5e2d48071e210e447fa4ea2049c1cf4551929de2324c8d",
+        "algorithmic_tools_20261022/clarity/check_api_contract.py": "35067052156e451fe15d210b94086b83e2d3063a02c39b1b5facec0b9f3c2c6f",
+        "grain.py": "63bda33eecad4665a7dce7e412a16fb7773708accc756cdf9186d697d0edfab8",
+        "crop_check.py": "88461d75b0ddc5021cb44dfff58080cc59d9a58829e6d518196a25a081e2045e",
+        "range_v4/test_alignment.py": "b73ef69cfcc35a21d9ea56e49597686ba5c27214fcd888de98e1157b3e319912",
+        "analyze_masks.py": "aa03ae00598c7136274f3d3ec98f9f7e9adb50437d26224c15c34f330c6a1537",
+        "jpath_local_eval.py": "4b9073b1e05d452cd041d3f2ab69b380ee253c1d7f51458b82276d3a4fa9919f",
+        "tone_shadows_gap_audit.py": "6ac6cb9d0296ef35654d4eecd102b0fcabfbc0e036c29a36e893a2b4471d59a2",
+        "algorithmic_tools_20261022/colored_v2/trial.py": "8d5712a4bc28d89daf393eab9419442aac822417c3bd68a618c6916a3ec021f7",
+        "tools_check.py": "849de7b8f8f8bebdad7b1f20ac6b68edec79db87a3777268efda3a33f7b53671",
+        "algorithmic_tools_20261022/resolution_v2/__init__.py": "6408400651c34bc1faf47eb2a7bdaa8c99531fd8d3cc1c71c0b1f7613b553be6",
+        "algorithmic_tools_20261022/resolution_v2/projection.py": "21c7154b54474ab0bc1ba3736fb9e142207010e70f509f7f93ac362fa9b820b1",
+        "test_whole_recipe_freeze.py": "4fe517057d6716032d9ea46405bc051015115776a92550a6ffb26543dda003e1",
+        "tone_shadows_structured.py": "658e39addbb03b2b1ce1ca8aacd0d5ab8d7433b973590ef9e87a550bc9e1eb6c",
+        "algorithmic_tools_20261022/clarity/__init__.py": "7d86eeeea56d793cf9b37b92ef5b8bc512fae7d0d3b5c61b52302a636af3799e",
+        "test_jpath_masks.py": "90aa98f1a114e9812f9055567b1a6c5bd63ab69571b8a3df25a91d74a50c6592",
+        "range_v4/fit_recovered.py": "7ffa502cbb94bfc0d75c7f4cafd3b291a27cd6ce13ac858cb5db6f8faa394018",
+        "range_v4/evaluate.py": "4868f2bc783fcb688c946a4e02fd66e0ab2cd8bc475af57204c7ad04e6d55cae",
+        "xm_audit.py": "ba1336572a39c2fdf9e02561b6c02cfabbd7b7e62a6e557263ad5c23e4d80465",
+        "jpath_masks.py": "f00585733a31932287b3264d755baf8f9ed1b81d1d609d76b3d4745b8e818afd",
+        "test_jpath_rank_score.py": "4c1586d45b39b82a85beaeeefe5752884199b5d5971dc51dda4c93981ce3caad",
+        "jpath_rank_early_stop.py": "2b8ff9090a61f61cc30cf2cb80d3cdd499530af9d1a8426579ecd93739c9781d",
+        "tone_net_panels.py": "f0acf59ed171b8e0f2545c28e705d8b8faf1f90618ef659de17cc118348e65cc",
+        "training_renderer.py": "77dc609009d5ccb50312c60c3a1db5c61f417d30929fcdf618f7798c10cf9e5c",
+        "local_fit.py": "74f5001a6de261decef4f7deccfbd88d7fea5658f0074a16d7328bbfb50eab7a",
+        "rl_probe_sheets.py": "877825fca73e5910879d6d8689fe8713984a8a11cfcf53fd41be3b50e1b2a7f2",
+        "range_chart.py": "27e72880292aab9893b5f5d99d19cd2f00d651bdce1e65637cc96fc638db335a",
+        "tone_net_eval.py": "d3f4a33cb0d0568c7535d00c05eeeb5cde8666d17a1a3463681c9fa2a565dd9a",
+        "range_probe.py": "e9e4a8d8a34f00d559070467dfe9b2a9e4d9fedcd603bffa60f2c822ad31f7a0",
+        "heal_pilot.py": "f0cbd8b35129afa2d71f2755b40db56eb5220989b4011e99699d3296e60bb1eb",
+        "jpath_local_ident.py": "90f262620b8c0cf838857e7ca275d0b361ac80b708b3db0fae727cdfeac03ba6",
+        "range_fit.py": "b8bf72636343b92638d4ba528987660f348f8071023222c87d8d949e7ef16445",
+        "test_jpath_rank_early_stop.py": "a70ff892adacd86ab75769485cec828291262aa1814ea5a6eb8f4edf78b6b9ed",
+        "test_jpath_batch.py": "aafb1146df8ab367469f0c0c71c7379ee6f3e36d101b11b1ca3cdd6e1ab25ed6",
+        "range_chart_evidence.py": "0cb5bb72cfea477f40b6bfb76a32e9d541c21660965152f76d9636c195a3d7fb",
+        "algorithmic_tools_20261022/dehaze/validate.py": "f6a9d24598eac1699a4e8a8b1f3e12f381ee388bb39064ff122260c849b658ff",
+        "action_units_v2/__init__.py": "953a9f391b4e8d2a51e47179b25db3e5e472e76df9fa80ed5789155ed1e87bf8",
+        "s3_culprit2.py": "3c036b533568f3f0a67e3e1c7e0c5830342123df42e3fd05ad6e433776d6ed07",
+        "range_masks.py": "a9410170c71e5eaac14024d0aa5424ca79062ddcf9f6f04c130fb4f3dba8dc80",
+        "range_v4/decoder.py": "289b2ff4d42d9acd6d2b4b4602abc9c915957a8529dce52a6b599a977d143a9c",
+        "range_v4/stats_identification.py": "5ab2579d19a174a85b2f366330250bc61f7edc487415daf52d1ecd817d027fcf",
+        "xtools_summarize.py": "94f176ce3ec4c11f4f5d9424f50c0c48e2209aea1e05333e0d8208e2840de284",
+        "training_executor.py": "5966e0047dc88f3074e4ff133bf2d5bd941f38568b87c0b3c8dbc12c8b2c8784",
+        "ai_mask_embed.py": "e0587b21451fee30736b41ede130b3fa579e6891d03ff8866fdcd6e6d2720900",
+        "mask_geometry_check.py": "74ad405f36a64fa6ca2d1fa9552c0c2765da745ec153a4aa0af2579177230ac8",
+        "geometry.py": "467ea49666cdd52f573db280f962901ec232115921fd0a6d1d249ef53818b78e",
+        "lensblur_check.py": "943ba2b6d856f067cd29198c96233db0efb21367d32bf520e1f8a7c12914b64d",
+        "action_units_v2/test_contract.py": "23e468fc4dbed90696cf48f99e9247acba952ec8951cec568219433ccbbd1ce7",
+        "sft_manifest_transport.py": "e0e258f27ee2d440fb6cf941882df17bc0c1934cd1a26e85cf441f81dfa515a6",
+        "sft_pool_count.py": "1b906845c3d3c6766f73514f790dd00a436a747c10cb35a7df57e9d3241bde4d",
+        "range_v4/test_decoder.py": "75eabc17e1b7dbd2ed1302dd3d980b93c07e854b04de0aa5dcd0cbcf118b2dac",
+        "lensblur_proto.py": "2c3e1370c213452d1b3fcdafad167b09c11e196764493ffcbe5e5f695062c850",
+        "tone_gpu_worker.py": "b356df5af8bc78a27b0a91ca85df0bc1a2490b02e4bd4173f787a71b6c11cef8",
+        "range_v4/finish_capture.py": "d8e2f47285a3a63eb55ffc79830c51fefe4732623ef706460a9c125a9fd766d0",
+        "test_rl_fixes.py": "67f8e377aba04cfc41bbeed3dfbc49eb6ce57b5d3556e4067e8ffa843cb0f6ea",
+        "sft_manifest_finalize.py": "72d13ad2c531ade65e5fa3f4b2aed08109581d1554da4a95f91fa61536890f9a",
+        "algorithmic_tools_20261022/resolution_v2/context.py": "69986fe3b0a2e6951f03e5c746d18ca210ec92d9701c3cab27aeb3870130e017",
+        "range_v4/fit_initial.py": "9212572ba0025a35c6de82e6e2890d0245c5f30a188ff9af94c2c371d4ee7cd9",
+        "jpath_dehaze.py": "04a187454ce6934f5cfcd18405da8da40904690408ce75c4be874192814b5ded",
+        "range_v4/metadata_diagnostics.py": "3ee31871f8c7fea07134bdcbe6b4b53047df35c0392bc614218d292957ed4547",
+        "tone_net_pack.py": "e768a90239a1de569e18abe47ef7e22ec315da3638b35493999aec0cf13a1f3a",
+        "algorithmic_tools_20261022/dehaze/dehaze.py": "2298d02fe59e66fa1324618abcd685884d8811da7115e461cde7845b388fb0f3",
+        "tone_net_summarize.py": "0256fc632172c3e1e6d18adbe1f7c0afd3b11abd6a1343d1ce1b75beb3e80faa",
+        "whole_recipe_check.py": "b7dead3b92fb6ad2a13e8f905a95f1d8775ce9e41f336725b2c49feeffb06366",
+        "range_v4/acr3_stats_identification.py": "1ed9be8bfc4414d46ffe16bd91ebe5cdfa1d49305b1dc1037055ce211e0e320e",
+        "test_algorithmic_tools.py": "a838d13b979874f84df99375eed0b2222874458908dd534193515e6cc71cce61",
+        "tone_shadows_tta.py": "2962531bd845c5750e8ed9b3b472c5d808fa703d7b275c429fba08a873160aec",
+        "jpath_probes.py": "50ea36ac8b485b1752cc2b7a3985c5a7261bf9b85e6105ecf3c872d63dbfe818",
+        "rl_probe_report.py": "156806e22aca87b291922ac27b13f788dc613783c9874174ba4b4387c69684fe",
+        "test_training_scope.py": "06401adb2ae5e3bd82f7f40cd75596a83ee3ac6f0d71e659f60acf3ec2e586cf",
+        "range_v4/tone.py": "9b08ed75a7465fe3057eaf35c027452c278bcbb18adf6f0da72c8b58e43ad1b3",
+        "resolved/fit_point_ops": "b4f7172a4c260a16e69dfbed77ba203f48d6e1d5d722adecedf4d1ca45ace851",
+        "resolved/xtools_data": "357c2975f88977ab6961ed43aa3043ed25d5bbfcd1edcd901da3e7911f49d914",
+        "resolved/charts": "05517d2aa6421919a0379e4db0899800c2ee29ac37204b5f14da8a18425475c5",
+        "resolved/common": "843e171777da1f84773098ab0b75dd8714131e936159c19075728694be758d3e",
+        "resolved/jpath_fit": "7e05c5eef4c39b069e7228045abf0678c29263db945e3adab47e6e076a7eb8a9",
+        "resolved/curves": "e77ff57d9c1fb51cafa32fd3e8a8dfbdb9f8319b50cb8716b8b8d0a955d5f8cd",
+        "resolved/sharpen": "a530388cf76606cb47bca87351751097dd8a779ebde7c40f41d9556862c6e20a",
+        "resolved/grain": "63bda33eecad4665a7dce7e412a16fb7773708accc756cdf9186d697d0edfab8",
+        "resolved/tone_final": "bc23b08efda1ca633bfdd28a2c86fc347ae29125640fc62c8b3e5554eb50fe72",
+        "resolved/looks": "943e8175decac999e9294c6ad0086bd0d5ba6a076df1b8138fa34341116c9b68"
+      },
+      "resources": {
+        "analytic_exposure_curve": {
+          "acr3_curve.json": "98e84a6ed4c44f9fce9f03dea94cd97c6a64db0998a5da5bda14a6b0fb6788d1"
+        },
+        "choice": {},
+        "clarity_coarse": {
+          "best.pt": "72e73bd798693a8b567cb3608ea3ac8fb11a05320a6cb69faf7b9a588ad3e5d7"
+        },
+        "clarity_fine": {
+          "best.pt": "70d0b63ca689ee2662449a43c90d52338f86239716f01d3212b04f15cbecde89"
+        },
+        "fast_models": {
+          "Clarity2012_0_pix.json": "da444d479d57cf57ef276615ff7ee170fa5f08860f739de75665b2e1f5f122e3",
+          "Clarity2012_1_detail.json": "996cba186eb65ac7d77c7de439381d42dd1edce1fecd6139f9f900f5f20c37cc",
+          "Dehaze_0_pixk.json": "49a37429e97b23ad86dda07917245121e74b63eb4b94f99463fec3e99174ef69",
+          "Dehaze_1_pix.json": "5dc6522a1add782325754ea54b737c426834614edb8f3a9b80402139aade68db",
+          "Highlights2012_0_pixk.json": "c0bcfe540f8f87480d5d7b838c9d3b2f6716c4ab113adc687c389dc3df0df84c",
+          "Shadows2012_0_pix.json": "4e41aa12d936ba11719510c0a5096a4d63fb78774a85ea9bf093486ed87b9d8f",
+          "Shadows2012_1_pixk.json": "a41ec2a3539e3acf990a7a3aa4a34dc63715de96cc678e1804ae85a96cf55f87",
+          "Texture_0_detail.json": "720142742170c1b8ab5ad6045d583dbd772ca06911e47d05f34c881c8a6a4a16",
+          "fast_models.json": "d6cf9edaf381c2c89cf6266229585e01643ca29b77b44977a46eb0f3d4cd2be4",
+          "vignette.npz": "7a9be1f7126cfb8f9ccde03a7ffb79d99e41db159040bad3290d4bdaa56f8d5a"
+        },
+        "final_tone": {
+          "Blacks2012_+25.pkl": "4116ad3d7ea5fbe45818e4b16e6253f28e3bd00412df3aa49d9925cfe614bc28",
+          "Blacks2012_+50.pkl": "c721dc280be0035c49c46bc3df0d617adb1b4f1a48b0a7b7dee7e79ac7ee93e0",
+          "Blacks2012_-25.pkl": "0288abdbbf97c870673707f299485e2c56433ce11e35be151acd8e4b059c31cc",
+          "Blacks2012_-50.pkl": "7e0c591c65b241ebcdd3333005c477e9a0d5b9dbff088c8ade51a298dea0ddf5",
+          "Contrast2012_+100.pkl": "fcf17171566d0168486d682407e869cb707d44747d263bac804de484e619b317",
+          "Contrast2012_+25.pkl": "8cd185b230908d7d6fdac4d9410ea36dee45ba359839a04fef365a646c5a46b6",
+          "Contrast2012_+50.pkl": "192edef7b18552e56b005820739470cd278d0cb827bf493e3ab3f59c1d4fc1f6",
+          "Contrast2012_-100.pkl": "b3157df459e69496ca980adf70f887e29aff3ec1a63b7fe3ce86e22e4353a27e",
+          "Contrast2012_-25.pkl": "7d449d7018dafc4d73569d3d9be2f7f9a1f01f8dcee3f612f6656c2a2938d223",
+          "Contrast2012_-50.pkl": "a01f818e72ca648c5e051964bf684b863a1cc81752aad46b924b15e1c4ed7440",
+          "Highlights2012_+50.pkl": "2dda08b98f10be66a322fc72a231fe6e14f6f1969f23a82b19d43193be6d51b4",
+          "Highlights2012_-100.pkl": "4bc22f7967c3091fbdd5a0096db854bb1d6fce18e0f62585a6bc7f5f56fdc031",
+          "Highlights2012_-25.pkl": "cae295be37e83792060ed210acec732ca3aa6d423f5b2127ad574d9252f1cc7b",
+          "Highlights2012_-50.pkl": "8f2fe27fd880071ed87b622ad1590d531e8fe7d1f072af0c1dc7d433462d5129",
+          "Texture_+100.pkl": "48b0c22d8146c158fef544c2b248c0c88eb92150c9559a5f98933b5ac6a47320",
+          "Texture_+30.pkl": "70da5ec3cbe3520844213c71f9124e7cbe2be335be47174a2776f65e3a4baeda",
+          "Texture_+60.pkl": "462a48f88edd93f4982c532574a06f86b75ee4a39782769b8f95692200ab46ab",
+          "Texture_-30.pkl": "7ea2e623f6e3927e7d4b1865c4278d6ce0a2d5ad24ee4b9aff053b5652e61522",
+          "Texture_-60.pkl": "fc088eb23978ed27f03fe4dcbef2bea5f31e148e340a23098199c38364149a6f",
+          "Whites2012_+25.pkl": "52c826e980e5bc1c652f5368e3d56225e510a29ae80b69457a7e3d5a8c408ec3",
+          "Whites2012_+50.pkl": "e8ad971fb4019767241d767a05873fad26e41a2fa03e1c918a8e033521b866e6",
+          "Whites2012_-25.pkl": "4380bbf22383ec232e9e0387a6b0689f24b031cb92b816a8c4654c96908f4c5c",
+          "Whites2012_-50.pkl": "69cb1e1fafcbbe0c9517f1cd201af0f1ef8d30054774cfd8842cb5ddcad0a055",
+          "manifest.json": "9b0de872e052417ae314de5ac84f9d7d0cba70a7bfe5269276bc913fd705d156"
+        },
+        "jpath": {
+          "Clarity2012.pkl": "8d55dced8aab441f2cc23038ecc8867edfd8bc7328426730f7b15327414e1607",
+          "ColorNoiseReduction.pkl": "b0258a1f3a39eda14bc98c15a1030c6f2367eff3cdd22f2dc71ebf7b788d9ae9",
+          "Dehaze.pkl": "a4fa9c506b76de3a34539925e026cf42d5288d14419a80cd73bb40e926a1f285",
+          "Highlights2012.pkl": "bc5d8d2d5f5a17a7bc92e8a048cb4130076205883adc4ef324bddfd809705403",
+          "LuminanceSmoothing.pkl": "67dd987414ad7d64cb03a78af67e0a8d1d17b27192f61a7e8eb7f031af5b0718",
+          "Shadows2012.pkl": "822f3b2f2f08e87e9d9127dfb582652f2a1996652694b5410888f4fd487c4e55",
+          "Texture.pkl": "20b62054ae77345b490ecab092d288cd3078a2762aa50608a19f135022b97798",
+          "manifest.json": "1b4968dfe2fbfc8849ec1a19b9de41919df5da25d51ed54fe8c120d056c6e32c"
+        },
+        "jpath_ops": {
+          "contrast.json": "824f8bf4fc17ce30b630dc504e164caf004bb23eef5d02801fe2b70546c5218a",
+          "dehaze_struct.json": "337f84266449282541b605b073a85d793562d24d4439c0a39f9010666b9cdc61",
+          "luts.npz": "bc791b1ac8654a00607494beb0f3e32e3454713b54757eae43e9c3b2066fa4c9",
+          "manifest.json": "cd1d4a82cc22305bc2a844f74cc0253e73beddc03559bd1aef05b2870bde4fb8"
+        },
+        "looks": {
+          "looks.npz": "18648a3e847427b355fe275db643839b9ea7f02772b0367ba622cd1b03457880",
+          "looks_manifest.json": "00442ce5dfe472a594fe627379a983dd52cda516e97519a602c9f114a79d4b63"
+        },
+        "luts": {},
+        "parametric_curve": {
+          "param_curve_fit.json": "fd07a1f7fb4fff4975313e274b0e8a619002f57915e4dd6f2ecbe0bd4206a317"
+        },
+        "point2": {
+          "calib_base.pt": "1241c6d1547e5f876677e21ee3acf67671a8879fc33828ec1998f0fc062859aa",
+          "grade_base.pt": "8921e2fcb532c32c3f913170ebd7276c1d03d96d8f488ed524ffeab5004f4067",
+          "vibsat_base.pt": "2ea601cc8208f6b8b0352856ff0e3a262dc8c38bd905f06502842e379f41466f"
+        },
+        "shadows": {
+          "best.pt": "e7d2a27e381913d720cb26f70315726fefb3981e019faca2688a39005140962c"
+        },
+        "xtools/charts.npz": {
+          "charts.npz": "cadd7c89ed3747ff1d198bba786d942d0be4d22f6feb8844caccb5bf6480d615"
+        },
+        "xtools/grain": {
+          "eval.json": "6652b96d2eb0123eab298803515f1ad9f187c7bde170890c63a5f18c047a112f",
+          "model.json": "a49f233fdad573af9f2a941ef2f8a152cd4fdbf250dc7556265df125c8b2bf64"
+        },
+        "xtools/point": {
+          "bw.npz": "d04e1400ebd6ecd4f23382483e1150eb8084f31a31c3004b15888e9986c1e057",
+          "bw.pt": "c31ee7fe41b41c233dd663c354193a0757f46b1654669935f9691ac696f87915",
+          "bw_train_log.json": "d99f21f17e3ab0ada9efb0742f18e57f3e664d5b463d44ca43046704a903d3c6",
+          "calib.npz": "66ed3202d0e035034e0f561d0d7138d1811e6d59f9ef88470294b55307932864",
+          "calib.pt": "3690c3bbe198b82ae21169c3d7b11facf2b600bb177103506c79e549c4729a5e",
+          "calib_train_log.json": "521389b38c3d8702913ff087473d3748186c99dbe5bdad60e879538459bcd87f",
+          "eval_bw.json": "6e70a064b471b280edd17ab1c830b20592ae9a78663b4d98d0b0a1d5a68dc54d",
+          "eval_calib.json": "64b040efe411a33ea6e85fc03ba153ce379afc3c46d6ea73c1620c06801a1990",
+          "eval_grade.json": "3761e2ac3a18527bb2c9b8335c9b42f54c5e1b9a08c40ce0f9ea72db3b2edb93",
+          "eval_hsl.json": "34bdb75d6afa50d43e9598ff1fd8f770d89f2153be0af28f288ff0ef092c453f",
+          "eval_vibsat.json": "30b5d27ad5b02f7ea6d801e3a7a1b8b5795f270109204c0c9c3aa2157f98fc2d",
+          "eval_vignette.json": "066abaf58b009c47520cde1386e45e24d41a815d21347e8310d0e4f9dad820d5",
+          "eval_wb.json": "221f731ca260ea67469fe2bf669b93228ea79e0abdfe47861a497c0294f4eaf3",
+          "grade.npz": "f6af84a5a5bdb52903213419c0ffa876ed198fefb735aa784ff079a8ce80e8d0",
+          "grade.pt": "f2d5ae02235d287af6a2bf68e437f204205f998a990ae5828f291e4e2a7d65da",
+          "grade_train_log.json": "5e5ba750eef7e4605c3b90383005b05b07af528c9f3d59fe8adf646545eafbdd",
+          "hsl.npz": "261cae34c1918101a30eb7a08584913b4ccd030d641cfda1bfdc16aa3a0e117f",
+          "hsl.pt": "2ece3074c4bb571e9dad2b6cffcfc23bf7f82c1253e7baa516a25fe5d14eaf6b",
+          "hsl_train_log.json": "fb2d10c7a25b2188259a93f773e91c3bf26b141d9a5cfed7ad4ceb30f1a3ab1d",
+          "vibsat.npz": "12834264b0800761e940e5b86f9e58f7c1aabd926d667aef108df97a7746d3b7",
+          "vibsat.pt": "b1b684dd6fe5d0495c95c9bffa1b347d462ba93d89f39d43603921bfee09d17f",
+          "vibsat_train_log.json": "a7d04bdba090225f4127080e4db300376ded4a6ad093b140297045134ec73c16",
+          "vignette.npz": "26c5262384081e6f5edca934936863d072710dfd3a7538e76a6d38460edc5cb8",
+          "vignette.pt": "28d24a679ff7b020787dab7d421b7579eb58d999841d8e3181f437139605ae2b",
+          "vignette_train_log.json": "f65527692afb9589d29ef6de8d8a7fbdb0f43d75c9bffd7bfac82198bddd5611",
+          "wb.npz": "3e94fdc46e6d914ccf0ea053914e5f351cd4c0076aed47ec255ed4b3639b2a78",
+          "wb.pt": "de7916af9acdb2c192a0ccdf6e077e3e864b193105fd004b97b623f70a325aee",
+          "wb_train_log.json": "a14fb39c6d9f7234cdaef2928578cbead2e0e1695cbd1e72f39fda7330e9be02"
+        },
+        "xtools/sharpen": {
+          "eval.json": "2c6cf7706f85c38c4a0daf6565b7eeb5d9eeca25096ec97f53853bb226fc86e8",
+          "model.json": "c5f75f3a4f979ed8a2739d70071bf387831a45bb57eede9b5a093572c25e3eb6"
+        }
+      },
+      "configured_resources": {
+        "analytic_exposure_curve": "/path/to/lrxm/sft_100k_recovery_20261025_v2/code/range_v4/vendor/acr3_curve.json",
+        "choice": "/path/to/lrxm/sft_100k_recovery_20261025_v2/code/xm_results_20261018/choice.json",
+        "clarity_coarse": "/path/to/jpath_20261019/unets/c5_lo_gain/best.pt",
+        "clarity_fine": "/path/to/jpath_20261019/unets/c4_fine/best.pt",
+        "fast_models": "/path/to/jpath_20261019/fast/models_s3g",
+        "final_tone": "/path/to/jpath_20261019/lr_x_20261018/final_tone",
+        "jpath": "/path/to/jpath_20261019/models_final",
+        "jpath_ops": "/path/to/jpath_20261019/ops_v2",
+        "looks": "/path/to/lrxm/jpath/looks/tables_v1",
+        "luts": "/path/to/lrxm/sft_100k_recovery_20261025_v2/code/luts",
+        "parametric_curve": "/path/to/lrxm/sft_100k_recovery_20261025_v2/code/param_curve_fit.json",
+        "point2": "/path/to/jpath_20261019/lr_x_20261018/point2_final_20261018",
+        "shadows": "/path/to/jpath_20261019/unets/s6_gain_before_cm/best.pt",
+        "xtools/charts.npz": "/path/to/jpath_20261019/lr_x_20261018/charts.npz",
+        "xtools/grain": "/path/to/jpath_20261019/lr_x_20261018/grain",
+        "xtools/point": "/path/to/jpath_20261019/lr_x_20261018/point",
+        "xtools/sharpen": "/path/to/jpath_20261019/lr_x_20261018/sharpen"
+      },
+      "effective_configuration": {
+        "vignette_mode": "auto",
+        "grain_texture": false,
+        "curve_spline": "natural",
+        "curve_master": "mix0.25",
+        "curve_fit": "/path/to/lrxm/sft_100k_recovery_20261025_v2/code/param_curve_fit.json",
+        "local_pix_after": [
+          "wb",
+          "profile",
+          "calibration",
+          "exposure",
+          "highlights",
+          "shadows"
+        ],
+        "local_model_dir": null,
+        "use_chart_prior": true
+      },
+      "runtime": {
+        "python": "3.14.8 (main, Oct 14 2026, 00:55:47) [Clang 23.1.3 ]",
+        "numpy": "2.4.2",
+        "scipy": "1.18.0",
+        "opencv": "5.0.0",
+        "pillow": "12.1.0",
+        "platform": "darwin"
+      }
+    },
+    "mask_policy": {
+      "canonical_actions": "named target at canonical HxW; full-context effect blended by mask",
+      "export": "whole-program targeted export refused until per-layer target-grid reconstruction is implemented; standalone explicit-grid export remains separate",
+      "native_local_new_tools": "requires explicit per-mask calibrated conversion; no legacy fallback"
+    },
+    "source_admission_registry_sha256": "1fde7fccd4d2f631e37ed962ed769da0bf0d1467ad70c2b13212c486d10e2784",
+    "policy_contract": "policy-actions/20261025-v9-original-local-colour",
+    "policy_mask_version": "policy-mask-geometry/20261023-v3",
+    "look_catalog_sha256": "f9f02f4655aecae6c75cce3700874542be290b86d87043c4f1ab0182970d06b0",
+    "policy_parameter_bounds_sha256": "d69218e9aa10efc0c52134cf36cd4559ce7f940e57a15cfb0e1b303faaa81d9c",
+    "policy_caps": {
+      "masks": 16,
+      "geometry_points": 1024,
+      "calls": 128,
+      "canonical_json_bytes": 32768
+    },
+    "policy_execution": "v5 original-source warp; unchanged v4 canonical program; optional v6 full-native global base then protected v4 layers",
+    "canonical_local_tools": "same explicit global primitive in canonical frame; native local edits require original-mask serialization without fitting",
+    "detail_primitive_version": "policy-detail-primitives/20261024-v5-original-nr-controls",
+    "detail_code_sha256": {
+      "__init__.py": "adced0d8be201e9f64b9ddf8bf3603120a3257c9e8938c426bae40f1085a4f41",
+      "exports.py": "253abaaf078aa3b0f35713304a0354f561bccabf1829a7ac44c6610e78c47a9c",
+      "operators.py": "95964bd2062f45b1b3dd675108d6dfe3a7fdc1eb383a746493826c3213f48bbc",
+      "runtime.py": "67c3ec493b037ef0a29ea8b0031363a6827a8bda6fa480cf2754a85bb51b670f",
+      "test_operators.py": "99d3dc93ea7bd2cb2c229ecd60de637bbb087444a7a6895cebaa5e43730ffb4c",
+      "test_runtime.py": "887c8cd0cd25912b71a30a94b35881d415da996d86f81662883374c9a642429c",
+      "validate_photos.py": "1e579293f9d8c9e7666d5f2e0cedb53be05a46f74084a7ece93f23817c3395fd"
+    },
+    "actionable_detail_tools": [
+      "blur",
+      "nr_luminance",
+      "nr_colour",
+      "sharpen",
+      "grain"
+    ],
+    "detail_execution_order": [
+      "blur",
+      "nr_luminance",
+      "nr_colour",
+      "sharpen",
+      "grain"
+    ],
+    "geometry_version": "public-source-quad/20261023-v5",
+    "geometry_ops": [
+      "warp"
+    ],
+    "geometry_code_sha256": {
+      "__init__.py": "f0bb43aadad8072333675db2ea7d88c1f1cf2e19e028416dd20d1eb18141003a",
+      "operators.py": "beaf96ffbd65b2288ae6f0c6e49ff07a800170e16396146e0bea92ad89074627",
+      "runtime.py": "5e23e77e0b87724b1dc9cfb17e82ae4b9f3e8ef69802fe1f2cc9a6c4aa7abc0d",
+      "test_operators.py": "b70c16484ee66baf1103f32e532692ef7812f1d90e4363f80568a9f771f82f4b",
+      "test_runtime.py": "1058f32a762467f3a1f388e63bedfb13e6ab0b3aedffb4df62e17ee50fe78b92"
+    },
+    "geometry_contract": {
+      "op": "warp",
+      "parameters": "four ordered normalized original-source corners; orientation preserving convex quad",
+      "canvas": "same native size/aspect",
+      "coordinate_frame": "all later actions/masks use the transformed source",
+      "max_cached_contexts": 2,
+      "quad_point_cost": 4,
+      "combined_mask_and_warp_point_limit": 1024,
+      "condition_limit": 10000000000.0,
+      "sampling": "source-only pixel-center bilinear; exact identity"
+    },
+    "native_base_version": "native-global-base-export/20261023-v6",
+    "native_base_code_sha256": {
+      "__init__.py": "e4de7e3d015fbe042bcc50c49660fb0dd63884171c2f0eccd471367bbb48fb40",
+      "benchmark.py": "be6b036de8ca458a57ab204d1f35088c57f9f7e544368b15f7692e78073dcfc8",
+      "exports.py": "c20436d56b7a956e67da840e00279571c0b2e26fb4fd6406b8467d71d31e3278",
+      "runtime.py": "9d6cf29612a2b29dedaa693a8027e4c18534728efd1dde727a83668898b01a53",
+      "test_runtime.py": "9140c777e5fae1b7eb9991801ba6ced0f923de6bdad3b93eef1b50e9d63943a6"
+    },
+    "native_base_contract": {
+      "canonical": "exact frozen v4/v5 public program semantics",
+      "native": "actual full-native legacy global program then bounded source-relative canonical-contribution projection; inherited later layers",
+      "projection": "existing masked_export_v3.project_contribution with no mask",
+      "fallback": "inherited base for residual mode or output below canonical grid; exact canonical-grid output",
+      "adapter_input": "original decoded source canonical preview before all controls including warp",
+      "target_pixels_used": false
+    },
+    "training_safety": {
+      "version": "natural-retouching-safety/20261023-v1",
+      "policy": {
+        "curve": {
+          "max_slope": 4.0,
+          "tolerance": 1e-07,
+          "integer_knots": true,
+          "interpolators": [
+            "natural",
+            "clamped",
+            "pchip"
+          ],
+          "monotone": true
+        },
+        "artifact": {
+          "sigma": 0.8,
+          "chroma_excess": 8.0,
+          "target_de00": 10.0,
+          "tile_size": 64,
+          "tile_flag_fraction": 0.02,
+          "minimum_flag_pixels": 8,
+          "tile_min_pixels": 64
+        },
+        "scope": "natural photographic retouching, aligned reference-specific tasks",
+        "intentional_solarization": "outside this production contract; no model bypass",
+        "reward": "artifact failures cannot receive positive final learning advantages",
+        "qualification": "case011 and focused controls only; not a corpus-wide certificate"
+      },
+      "code_sha256": {
+        "__init__.py": "03ca82ad4a842d4d01fcbc90c141dabfdfa4c7b50640b140511de86be22954c8",
+        "artifacts.py": "6c4f09b66f065acf1f394eb221062ef84986324881f0ef837559a240fa85dc27",
+        "check.py": "366f2193c582b37fab42571c3dc4db68ab6be07ed2c4e54c6b2fb7e52dc2df4a",
+        "curves.py": "d153238ccc06059a1bbb669f0474e698320ffce4c194f423f4a696d7cb9b29d0",
+        "policy.py": "ab506445341e3d18166f796f1d592418dfecaaac837ec4847460c20c05fcaf3b"
+      },
+      "sha256": "8f2f04f47b614a9684789963917f37c0dd1ca2376119bebf5f3716f7a4dbec28"
+    },
+    "projection_acceleration": {
+      "implementation": "reference_numpy",
+      "code_sha256": {
+        "__init__.py": "510544dc03f5344dd4b0b5cec344c174fd3ca1057b019645fe6fb365fc45fefb",
+        "build.py": "b4f5511bcdf53d8c0a6348033d1c40643ee9cb48e896d66f89b257d03887702e",
+        "check.py": "db698ca1b2e7910f81b07a54d1e04592d8746ed57b83cb2f1ff40b60cac7ad21",
+        "kernel.c": "3d9e0d97ad1c5c819cf5095a568ee04627c425c747c60cce7d582bb890903fd4",
+        "project.py": "fce382714ea87684c2cd86823094f5c3e6184f9962ffa18752769570dbddd243"
+      }
+    },
+    "native_export_cache": {
+      "entries": 1,
+      "key": "exact normalized calls and output grid",
+      "scope": "one immutable original and active geometry context"
+    },
+    "guarded_code_sha256": {
+      "__init__.py": "818f8ed32a698db3871daa38f6b555f85e45fa2496d1f925f7d29a79260b1497",
+      "runtime.py": "1031dbc0ffd84214aabbc912395b3a8c65fd803f4e3238c946f35d77f01e9025"
+    },
+    "native_colour": {
+      "ops": [
+        "local_hue",
+        "local_toning"
+      ],
+      "model": {
+        "manifest_sha256": "7bbd9f69160f25785b84f4e8f3f4683ba72106a04d86c8f94afa4d5ddebf3941",
+        "files": {
+          "local_ops.npz": "183005e804b7374a1319609c7986763d6a2023d0d4bdb2f912a0d2911fe4d370",
+          "local_geometry.json": "d5b832d498e9d2fe343266fe1e5219d9d8536390e87a33d78892854211ca7778"
+        },
+        "local_operator_code_sha256": "f00585733a31932287b3264d755baf8f9ed1b81d1d609d76b3d4745b8e818afd"
+      },
+      "execution": "inherited v8 calls unchanged; local hue before dehaze/clarity/detail layers; local toning last; explicit source masks and parent amounts",
+      "photographic_equivalence_claimed": false,
+      "code_sha256": {
+        "__init__.py": "b94e868cc34e762ea4091ec331285d28644cafe9d8bf7f81baac9cbe248b52fc",
+        "operators.py": "5f585ef845d84f899db76ab7c40a82d65f76548f90a05ede9d2a2398663f7e3b",
+        "runtime.py": "7f039215d8ce33ff7a2df3d055ff9920206d70192c14b60ee63967961c56a761",
+        "test_original_colour.py": "d2cd3ef1f72a15beee6858fe246db3e20170c6b57fcf554c174144cd03ed2f21"
+      }
+    }
+  },
+  "executor_identity_sha256": "7d46d442cc64e2f62866667d5255303758c500acf40c04a03af32067b69c25bf",
+  "adapter_identity": {
+    "version": "policy-training-adapter/20261025-v9-original-colour",
+    "files": {
+      "adapter.py": "04f3678487ef2b6e90ff4103b0166624225824f7256157276e5b8df7445c36e0",
+      "__init__.py": "1ae06b31129b4188412398a9b87f08425d15e13c85cbaa28f7cbe83798c4cc66",
+      "__main__.py": "7568528e4b45877dcf3bf6018fda34039ae42280bf025776071f7d03f491b8c2",
+      "sources.py": "646f1ef0e03ac1b7f1418789f9c3028fbe8f24329876ca9fee13e631fe6e8466",
+      "original_edits.py": "af6331e42b301bf6ce2f375c8359dbba2d4c8c59656b213478f5d573ce1b54e4",
+      "original_local.py": "5981dfcdcd8cffa16bdd1e1a0ebeecb6ec62b80c10251280be726be7271d069e",
+      "original_settings.py": "a7f37eb95dbc18b84cb4143501d8b893a27a292b8eb83c37a7e8696c303a654c"
+    },
+    "episode_limits": {
+      "ordinary_transactions": 4,
+      "reflection_transactions": 1,
+      "semantics": "bounded absolute updates from one original; offline fit evaluations are not policy steps"
+    },
+    "decode": "training_renderer_io.decode_srgb",
+    "runtime_factory": [
+      "policy_renderer_v3.PolicyRenderer",
+      "policy_detail_v4.runtime.DetailPolicyRenderer",
+      "policy_geometry_v5.runtime.GeometryPolicyRenderer",
+      "policy_native_v6.runtime.NativePolicyRenderer",
+      "policy_native_v7.runtime.DirectNativeRenderer",
+      "policy_guarded_v8.runtime.GuardedNativeRenderer",
+      "policy_colour_v9.runtime.ColourNativeRenderer"
+    ],
+    "native_v7": "explicit pointwise native backend; existing public controls and canonical preview, direct native pixels; mixed programs retain v6 fallback; no training release implied",
+    "native_v6": "explicit optional backend; canonical unchanged, native distinct; new identity sidecars must rebuild/replay; projection tails unqualified",
+    "training_release": "caller-declared, distinct source/corpus/prompt/outcome gates; no metric threshold inferred"
+  },
+  "tools_code_sha256": {
+    "__init__.py": "424e024ea1e563b95aa1a77ff0058e35b3cc4d35771537e601629ddc9c183d41",
+    "schema.py": "71faba7bd4bee4a6804d29b6c5ae6bfa6e9e4f92688ef42c9246e294d4b9e03a",
+    "validation.py": "8b0dbf483a43e82fa7cc04268b00b94e06389f50c81131905267b9ed076b6a84",
+    "runner.py": "c71269539c8f19dfe286bf99e70c6becd0b9909633c999d99cc604274347bd07"
+  },
+  "mask_schema_encoding": {
+    "version": "finite-depth-shared-mask-atoms/1",
+    "primitive_definition": "mask_atoms",
+    "combine_depth_limit": 4,
+    "semantics": "unchanged strict primitive alternatives; bounded mask0..mask4 references, no recursive cycle"
+  },
+  "domain_provenance": {
+    "legacy_keys": "actual selected renderer legacy_op_order and recipe_renderer.STAGE keys",
+    "numeric_bounds": "actual policy_renderer_v3.parameter_bounds",
+    "look_names_spans": "actual selected renderer.look_catalog",
+    "mask_domains": "audited explicit policy_masks_v3.validate domains; runtime remains final validator",
+    "mask_source_sha256": "dbe5395db17f060018a3192e9ea08975f234689af2ee7c8d3622496fb508d9ef",
+    "detail_code_sha256": {
+      "__init__.py": "adced0d8be201e9f64b9ddf8bf3603120a3257c9e8938c426bae40f1085a4f41",
+      "exports.py": "253abaaf078aa3b0f35713304a0354f561bccabf1829a7ac44c6610e78c47a9c",
+      "operators.py": "95964bd2062f45b1b3dd675108d6dfe3a7fdc1eb383a746493826c3213f48bbc",
+      "runtime.py": "67c3ec493b037ef0a29ea8b0031363a6827a8bda6fa480cf2754a85bb51b670f",
+      "test_operators.py": "99d3dc93ea7bd2cb2c229ecd60de637bbb087444a7a6895cebaa5e43730ffb4c",
+      "test_runtime.py": "887c8cd0cd25912b71a30a94b35881d415da996d86f81662883374c9a642429c",
+      "validate_photos.py": "1e579293f9d8c9e7666d5f2e0cedb53be05a46f74084a7ece93f23817c3395fd"
+    },
+    "geometry_code_sha256": {
+      "__init__.py": "f0bb43aadad8072333675db2ea7d88c1f1cf2e19e028416dd20d1eb18141003a",
+      "operators.py": "beaf96ffbd65b2288ae6f0c6e49ff07a800170e16396146e0bea92ad89074627",
+      "runtime.py": "5e23e77e0b87724b1dc9cfb17e82ae4b9f3e8ef69802fe1f2cc9a6c4aa7abc0d",
+      "test_operators.py": "b70c16484ee66baf1103f32e532692ef7812f1d90e4363f80568a9f771f82f4b",
+      "test_runtime.py": "1058f32a762467f3a1f388e63bedfb13e6ab0b3aedffb4df62e17ee50fe78b92"
+    },
+    "native_base_version": "native-global-base-export/20261023-v6",
+    "native_base_code_sha256": {
+      "__init__.py": "e4de7e3d015fbe042bcc50c49660fb0dd63884171c2f0eccd471367bbb48fb40",
+      "benchmark.py": "be6b036de8ca458a57ab204d1f35088c57f9f7e544368b15f7692e78073dcfc8",
+      "exports.py": "c20436d56b7a956e67da840e00279571c0b2e26fb4fd6406b8467d71d31e3278",
+      "runtime.py": "9d6cf29612a2b29dedaa693a8027e4c18534728efd1dde727a83668898b01a53",
+      "test_runtime.py": "9140c777e5fae1b7eb9991801ba6ced0f923de6bdad3b93eef1b50e9d63943a6"
+    }
+  },
+  "model_tool": {
+    "name": "edit_image",
+    "description": "Set absolute public controls and explicit masks. Repeated controls replace values from the same original; partial transactions retain other controls. Dehaze/Clarity amount uses independent normalized[-1,1] units. When registered, warp reads the original source and masks refer to the post-warp canvas. Runtime validates references, order and cumulative limits. Natural retouching: integer curve knots in [0,255], nondecreasing y, and an evaluated natural spline with derivative in [0,4] and no overshoot. Reference-bound artifact checks reject color breakup. Rejected transactions do not consume the edit horizon.",
+    "input_schema": {
+      "$schema": "https://json-schema.org/draft/2020-12/schema",
+      "title": "Absolute public photo editing transaction",
+      "$defs": {
+        "mask_atoms": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "linear"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "zero": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -2,
+                    "maximum": 3
+                  },
+                  "description": "Normalized x,y in the current source canvas; after an explicit warp. Frame edges are 0 and 1."
+                },
+                "full": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -2,
+                    "maximum": 3
+                  },
+                  "description": "Normalized x,y in the current source canvas; after an explicit warp. Frame edges are 0 and 1."
+                }
+              },
+              "required": [
+                "kind",
+                "zero",
+                "full"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "radial"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "center": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": -2,
+                    "maximum": 3
+                  },
+                  "description": "Normalized x,y in the current source canvas; after an explicit warp. Frame edges are 0 and 1."
+                },
+                "radius": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0.0001,
+                    "maximum": 4
+                  }
+                },
+                "angle": {
+                  "type": "number",
+                  "minimum": -180,
+                  "maximum": 180
+                },
+                "feather": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                }
+              },
+              "required": [
+                "kind",
+                "center",
+                "radius"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "polygon"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "points": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 1024,
+                  "items": {
+                    "type": "array",
+                    "minItems": 2,
+                    "maxItems": 2,
+                    "items": {
+                      "type": "number",
+                      "minimum": -2,
+                      "maximum": 3
+                    },
+                    "description": "Normalized x,y in the current source canvas; after an explicit warp. Frame edges are 0 and 1."
+                  }
+                },
+                "feather": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 0.25
+                }
+              },
+              "required": [
+                "kind",
+                "points"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "brush"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "dabs": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 1024,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "point": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number",
+                          "minimum": -2,
+                          "maximum": 3
+                        },
+                        "description": "Normalized x,y in the current source canvas; after an explicit warp. Frame edges are 0 and 1."
+                      },
+                      "radius": {
+                        "type": "number",
+                        "minimum": 0.0001,
+                        "maximum": 2
+                      },
+                      "opacity": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "hardness": {
+                        "type": "number",
+                        "minimum": 0,
+                        "maximum": 1
+                      },
+                      "erase": {
+                        "type": "boolean"
+                      }
+                    },
+                    "required": [
+                      "point",
+                      "radius"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "dabs"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "luminance"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "range": {
+                  "type": "array",
+                  "minItems": 4,
+                  "maxItems": 4,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "range"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "color"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 150
+                },
+                "softness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "point": {
+                  "type": "array",
+                  "minItems": 2,
+                  "maxItems": 2,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "point"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "color"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "radius": {
+                  "type": "number",
+                  "minimum": 0.01,
+                  "maximum": 150
+                },
+                "softness": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "rgb": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number",
+                    "minimum": 0,
+                    "maximum": 1
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "rgb"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "mask4": {
+          "$ref": "#/$defs/mask_atoms"
+        },
+        "mask3": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/mask_atoms"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "combine"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "components": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "add",
+                          "subtract",
+                          "intersect"
+                        ]
+                      },
+                      "spec": {
+                        "$ref": "#/$defs/mask4"
+                      }
+                    },
+                    "required": [
+                      "mode",
+                      "spec"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "components"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "mask2": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/mask_atoms"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "combine"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "components": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "add",
+                          "subtract",
+                          "intersect"
+                        ]
+                      },
+                      "spec": {
+                        "$ref": "#/$defs/mask3"
+                      }
+                    },
+                    "required": [
+                      "mode",
+                      "spec"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "components"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "mask1": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/mask_atoms"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "combine"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "components": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "add",
+                          "subtract",
+                          "intersect"
+                        ]
+                      },
+                      "spec": {
+                        "$ref": "#/$defs/mask2"
+                      }
+                    },
+                    "required": [
+                      "mode",
+                      "spec"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "components"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "mask0": {
+          "oneOf": [
+            {
+              "$ref": "#/$defs/mask_atoms"
+            },
+            {
+              "type": "object",
+              "properties": {
+                "kind": {
+                  "const": "combine"
+                },
+                "invert": {
+                  "type": "boolean"
+                },
+                "opacity": {
+                  "type": "number",
+                  "minimum": 0,
+                  "maximum": 1
+                },
+                "components": {
+                  "type": "array",
+                  "minItems": 1,
+                  "maxItems": 16,
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "mode": {
+                        "enum": [
+                          "add",
+                          "subtract",
+                          "intersect"
+                        ]
+                      },
+                      "spec": {
+                        "$ref": "#/$defs/mask1"
+                      }
+                    },
+                    "required": [
+                      "mode",
+                      "spec"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "kind",
+                "components"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        },
+        "call": {
+          "oneOf": [
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "mask"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "spec": {
+                      "$ref": "#/$defs/mask0"
+                    }
+                  },
+                  "required": [
+                    "name",
+                    "spec"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "warp"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "quad": {
+                      "type": "array",
+                      "minItems": 4,
+                      "maxItems": 4,
+                      "description": "Original-source x,y for output top-left, top-right, bottom-right, bottom-left. Strictly convex orientation-preserving quad; same canvas/aspect. Identity is[[0,0],[1,0],[1,1],[0,1]].",
+                      "items": {
+                        "type": "array",
+                        "minItems": 2,
+                        "maxItems": 2,
+                        "items": {
+                          "type": "number",
+                          "minimum": 0,
+                          "maximum": 1
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "quad"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "wb"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "IncrementalTemperature": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "IncrementalTint": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "IncrementalTemperature"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "IncrementalTint"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "look"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "Artistic 01",
+                        "Artistic 02",
+                        "Artistic 03",
+                        "Artistic 04",
+                        "Artistic 05",
+                        "Artistic 06",
+                        "Artistic 07",
+                        "Artistic 08",
+                        "B&W 01",
+                        "B&W 02",
+                        "B&W 03",
+                        "B&W 04",
+                        "B&W 05",
+                        "B&W 06",
+                        "B&W 07",
+                        "B&W 08",
+                        "B&W 09",
+                        "B&W 10",
+                        "B&W 11",
+                        "B&W 12",
+                        "B&W Blue Filter",
+                        "B&W Blue Filter v2",
+                        "B&W Green Filter",
+                        "B&W Green Filter v2",
+                        "B&W Red Filter",
+                        "B&W Red Filter v2",
+                        "B&W Yellow Filter v2",
+                        "Film-Inspired 01",
+                        "Film-Inspired 02",
+                        "Film-Inspired 03",
+                        "Film-Inspired 04",
+                        "Film-Inspired 05",
+                        "Film-Inspired 06",
+                        "Film-Inspired 07",
+                        "Film-Inspired 08",
+                        "Film-Inspired 09",
+                        "Film-Inspired 10",
+                        "Film-Inspired 11",
+                        "Film-Inspired 12",
+                        "Modern 01",
+                        "Modern 02",
+                        "Modern 03",
+                        "Modern 04",
+                        "Modern 05",
+                        "Modern 06",
+                        "Modern 07",
+                        "Modern 08",
+                        "Modern 09",
+                        "Modern 10",
+                        "Vintage 01",
+                        "Vintage 02",
+                        "Vintage 03",
+                        "Vintage 04",
+                        "Vintage 05",
+                        "Vintage 06",
+                        "Vintage 07",
+                        "Vintage 08",
+                        "Vintage 09",
+                        "Vintage 10"
+                      ]
+                    },
+                    "amount": {
+                      "type": "number",
+                      "minimum": 0.0,
+                      "maximum": 2.0
+                    },
+                    "OverrideLookVignette": {
+                      "oneOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "enum": [
+                            "True",
+                            "False"
+                          ]
+                        }
+                      ]
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "name"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "calibration"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "BlueHue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "BlueSaturation": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GreenHue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GreenSaturation": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "RedHue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "RedSaturation": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ShadowTint": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "BlueHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "BlueSaturation"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GreenHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GreenSaturation"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "RedHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "RedSaturation"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ShadowTint"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "exposure"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Exposure2012": {
+                      "type": "number",
+                      "minimum": -3,
+                      "maximum": 3
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Exposure2012"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "contrast"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Contrast2012": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Contrast2012"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "highlights"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Highlights2012": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Highlights2012"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "shadows"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Shadows2012": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Shadows2012"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "whites"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Whites2012": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Whites2012"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "blacks"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Blacks2012": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Blacks2012"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "texture"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Texture": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Texture"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "vibsat"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "Saturation": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "Vibrance": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "Saturation"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Vibrance"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "curves"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "ParametricDarks": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ParametricHighlightSplit": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 99
+                    },
+                    "ParametricHighlights": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ParametricLights": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ParametricMidtoneSplit": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 99
+                    },
+                    "ParametricShadowSplit": {
+                      "type": "number",
+                      "minimum": 1,
+                      "maximum": 99
+                    },
+                    "ParametricShadows": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "curves": {
+                      "type": "object",
+                      "properties": {
+                        "ToneCurvePV2012": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 64,
+                          "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 255
+                            }
+                          }
+                        },
+                        "ToneCurvePV2012Red": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 64,
+                          "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 255
+                            }
+                          }
+                        },
+                        "ToneCurvePV2012Green": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 64,
+                          "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 255
+                            }
+                          }
+                        },
+                        "ToneCurvePV2012Blue": {
+                          "type": "array",
+                          "minItems": 2,
+                          "maxItems": 64,
+                          "items": {
+                            "type": "array",
+                            "minItems": 2,
+                            "maxItems": 2,
+                            "items": {
+                              "type": "integer",
+                              "minimum": 0,
+                              "maximum": 255
+                            }
+                          }
+                        }
+                      },
+                      "required": [],
+                      "additionalProperties": false
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ParametricDarks"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ParametricHighlightSplit"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ParametricHighlights"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ParametricLights"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ParametricMidtoneSplit"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ParametricShadowSplit"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ParametricShadows"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "curves"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "hsl"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "HueAdjustmentAqua": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentBlue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentGreen": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentMagenta": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentOrange": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentPurple": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentRed": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "HueAdjustmentYellow": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentAqua": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentBlue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentGreen": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentMagenta": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentOrange": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentPurple": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentRed": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "LuminanceAdjustmentYellow": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentAqua": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentBlue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentGreen": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentMagenta": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentOrange": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentPurple": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentRed": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SaturationAdjustmentYellow": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "HueAdjustmentAqua"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentBlue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentGreen"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentMagenta"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentOrange"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentPurple"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentRed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "HueAdjustmentYellow"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentAqua"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentBlue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentGreen"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentMagenta"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentOrange"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentPurple"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentRed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceAdjustmentYellow"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentAqua"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentBlue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentGreen"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentMagenta"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentOrange"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentPurple"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentRed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SaturationAdjustmentYellow"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "bw"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "ConvertToGrayscale": {
+                      "oneOf": [
+                        {
+                          "type": "boolean"
+                        },
+                        {
+                          "enum": [
+                            "True",
+                            "False"
+                          ]
+                        }
+                      ]
+                    },
+                    "GrayMixerAqua": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerBlue": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerGreen": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerMagenta": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerOrange": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerPurple": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerRed": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "GrayMixerYellow": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ConvertToGrayscale"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerAqua"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerBlue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerGreen"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerMagenta"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerOrange"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerPurple"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerRed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrayMixerYellow"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "grade"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "ColorGradeBlending": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "ColorGradeGlobalHue": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 360
+                    },
+                    "ColorGradeGlobalLum": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ColorGradeGlobalSat": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "ColorGradeHighlightLum": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ColorGradeMidtoneHue": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 360
+                    },
+                    "ColorGradeMidtoneLum": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "ColorGradeMidtoneSat": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "ColorGradeShadowLum": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SplitToningBalance": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "SplitToningHighlightHue": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 360
+                    },
+                    "SplitToningHighlightSaturation": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "SplitToningShadowHue": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 360
+                    },
+                    "SplitToningShadowSaturation": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ColorGradeBlending"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeGlobalHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeGlobalLum"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeGlobalSat"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeHighlightLum"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeMidtoneHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeMidtoneLum"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeMidtoneSat"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorGradeShadowLum"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SplitToningBalance"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SplitToningHighlightHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SplitToningHighlightSaturation"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SplitToningShadowHue"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SplitToningShadowSaturation"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "nr_luminance"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "LuminanceNoiseReductionContrast": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "LuminanceNoiseReductionDetail": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "LuminanceSmoothing": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "LuminanceNoiseReductionContrast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceNoiseReductionDetail"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "LuminanceSmoothing"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "nr_colour"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "ColorNoiseReduction": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "ColorNoiseReductionDetail": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "ColorNoiseReductionSmoothness": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "ColorNoiseReduction"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorNoiseReductionDetail"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "ColorNoiseReductionSmoothness"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "sharpen"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "SharpenDetail": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "SharpenEdgeMasking": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "SharpenRadius": {
+                      "type": "number",
+                      "minimum": 0.5,
+                      "maximum": 3
+                    },
+                    "Sharpness": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 150
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "SharpenDetail"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SharpenEdgeMasking"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "SharpenRadius"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "Sharpness"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "vignette"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "PostCropVignetteAmount": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    },
+                    "PostCropVignetteFeather": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "PostCropVignetteHighlightContrast": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "PostCropVignetteMidpoint": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "PostCropVignetteRoundness": {
+                      "type": "number",
+                      "minimum": -100,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "PostCropVignetteAmount"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "PostCropVignetteFeather"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "PostCropVignetteHighlightContrast"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "PostCropVignetteMidpoint"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "PostCropVignetteRoundness"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "grain"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "GrainAmount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "GrainFrequency": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    },
+                    "GrainSeed": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 2147483647
+                    },
+                    "GrainSize": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 100
+                    }
+                  },
+                  "required": [],
+                  "additionalProperties": false,
+                  "anyOf": [
+                    {
+                      "required": [
+                        "GrainAmount"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrainFrequency"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrainSeed"
+                      ]
+                    },
+                    {
+                      "required": [
+                        "GrainSize"
+                      ]
+                    }
+                  ]
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "blur"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "radius": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 32,
+                      "description": "Blur radius in pixels of a 512-long-edge frame; 0 is identity. Native optical footprint scales with frame size."
+                    },
+                    "shape": {
+                      "enum": [
+                        "gaussian",
+                        "disk"
+                      ]
+                    },
+                    "boost": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "radius"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "dehaze"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "Absolute independent normalized amount; 0 is identity. Positive removes haze, negative adds haze."
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "color": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1,
+                      "description": "0 uses neutral airlight; 1 uses the automatic colored-airlight correction."
+                    }
+                  },
+                  "required": [
+                    "amount"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "clarity"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "amount": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1,
+                      "description": "Absolute independent normalized amount; 0 is identity. Positive enhances midscale structure, negative softens it."
+                    },
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    }
+                  },
+                  "required": [
+                    "amount"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "local_hue"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "LocalHue": {
+                      "type": "number",
+                      "minimum": -1,
+                      "maximum": 1
+                    },
+                    "CorrectionAmount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    }
+                  },
+                  "required": [
+                    "target",
+                    "LocalHue",
+                    "CorrectionAmount"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "object",
+              "properties": {
+                "op": {
+                  "const": "local_toning"
+                },
+                "params": {
+                  "type": "object",
+                  "properties": {
+                    "target": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 64
+                    },
+                    "LocalToningHue": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 360
+                    },
+                    "LocalToningSaturation": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 1
+                    },
+                    "CorrectionAmount": {
+                      "type": "number",
+                      "minimum": 0,
+                      "maximum": 2
+                    }
+                  },
+                  "required": [
+                    "target",
+                    "LocalToningHue",
+                    "LocalToningSaturation",
+                    "CorrectionAmount"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "op",
+                "params"
+              ],
+              "additionalProperties": false
+            }
+          ]
+        }
+      },
+      "type": "object",
+      "properties": {
+        "calls": {
+          "type": "array",
+          "maxItems": 128,
+          "items": {
+            "$ref": "#/$defs/call"
+          }
+        }
+      },
+      "required": [
+        "calls"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "schema_sha256": "66ba189268fbb9e2c0b33ff5996658d59d924ca64d82ae9a079f0b5b87786673",
+  "schema_canonical_utf8_bytes": 25784,
+  "limits": {
+    "masks": 16,
+    "geometry_points": 1024,
+    "calls_per_transaction": 128,
+    "canonical_calls_json_bytes": 32768,
+    "mask_combine_depth": 4,
+    "episode": {
+      "ordinary_transactions": 4,
+      "reflection_transactions": 1,
+      "semantics": "bounded absolute updates from one original; offline fit evaluations are not policy steps"
+    },
+    "context_reference_tokens": 24576,
+    "tokenizer_specific_context_fit": "pending pinned tokenizer, prompt/image/tool framing and total context accounting"
+  },
+  "runtime_final_checks": [
+    "mask references and uniqueness",
+    "full-program order",
+    "curve x and parametric split ordering",
+    "luminance range ordering",
+    "cumulative mask/point/byte/call caps",
+    "actual resource availability",
+    "finite/range output",
+    "atomic state/horizon",
+    "evaluated curve monotonicity/slope/overshoot",
+    "reference-bound artifact guard"
+  ],
+  "optional_geometry": {
+    "v5_v6": "explicit registered geometry-capable class only; source-only convex quad; same native canvas/aspect",
+    "selected": true
+  },
+  "optional_native_export": {
+    "v7": "explicit DirectNativeRenderer; actual native point operators and one source-mask blend; mixed programs/native grid restrictions retain recorded v6 fallback; separate identity/replay",
+    "v6": "explicit NativePolicyRenderer; full-native legacy global base, unchanged canonical actions; new native identity/replay",
+    "selected": true,
+    "qualification": "optional engineering backend; native projection tails unqualified; no training release inferred"
+  },
+  "pending_capabilities": {
+    "other_geometry": "aspect change, reflection, arbitrary matrix/native geometry payloads are not accepted"
+  },
+  "source_admission": "diagnostic construction is explicit; training sessions require policy_training_v3.load and its separate actual release gates",
+  "training_safety": {
+    "version": "natural-retouching-safety/20261023-v1",
+    "policy": {
+      "curve": {
+        "max_slope": 4.0,
+        "tolerance": 1e-07,
+        "integer_knots": true,
+        "interpolators": [
+          "natural",
+          "clamped",
+          "pchip"
+        ],
+        "monotone": true
+      },
+      "artifact": {
+        "sigma": 0.8,
+        "chroma_excess": 8.0,
+        "target_de00": 10.0,
+        "tile_size": 64,
+        "tile_flag_fraction": 0.02,
+        "minimum_flag_pixels": 8,
+        "tile_min_pixels": 64
+      },
+      "scope": "natural photographic retouching, aligned reference-specific tasks",
+      "intentional_solarization": "outside this production contract; no model bypass",
+      "reward": "artifact failures cannot receive positive final learning advantages",
+      "qualification": "case011 and focused controls only; not a corpus-wide certificate"
+    },
+    "code_sha256": {
+      "__init__.py": "03ca82ad4a842d4d01fcbc90c141dabfdfa4c7b50640b140511de86be22954c8",
+      "artifacts.py": "6c4f09b66f065acf1f394eb221062ef84986324881f0ef837559a240fa85dc27",
+      "check.py": "366f2193c582b37fab42571c3dc4db68ab6be07ed2c4e54c6b2fb7e52dc2df4a",
+      "curves.py": "d153238ccc06059a1bbb669f0474e698320ffce4c194f423f4a696d7cb9b29d0",
+      "policy.py": "ab506445341e3d18166f796f1d592418dfecaaac837ec4847460c20c05fcaf3b"
+    },
+    "sha256": "8f2f04f47b614a9684789963917f37c0dd1ca2376119bebf5f3716f7a4dbec28"
+  },
+  "contract_sha256": "c83a4c24380c061091afb4c6c596b20f013ef9413a481704f0cb6083663e7d1f"
+}

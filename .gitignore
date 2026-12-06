@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+.ruff_cache/
+assets/*
+!assets/README.md
+runs/
+*.egg-info/
+.DS_Store

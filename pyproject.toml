@@ -1,0 +1,59 @@
+[project]
+name = "Darkroom"
+version = "0.1.0"
+description = "Parametric photo editing from text: Qwen3.5-4B and a 185M decoder that set the sliders of 24 photo tools (run 1)."
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12,<3.13"
+# The versions run 1's training box used (torch 2.10.0 with CUDA 12.8 on Linux).
+dependencies = [
+    "torch==2.10.0",
+    "torchvision==0.25.0",
+    "transformers==5.13.0",
+    "peft==0.21.0",
+    "accelerate==1.15.0",
+    "huggingface-hub==1.33.0",
+    "safetensors==0.8.0",
+    "tokenizers==0.22.2",
+    "numpy==2.4.2",
+    "scipy==1.18.0",
+    "scikit-learn==1.9.0",
+    "scikit-image==0.26.0",
+    "opencv-python-headless==5.0.0.93",
+    "pillow==12.1.0",
+    "tifffile==2026.10.15",
+    "threadpoolctl==3.7.0",
+    "psutil==7.2.2",
+    "lpips==0.1.4",
+    "flip-evaluator==1.7",
+]
+
+[project.optional-dependencies]
+# The FLA gated-delta kernels run 1 trained with (Linux and CUDA). Without them Transformers' slower kernel runs.
+gpu = ["flash-linear-attention==0.6.0", "fla-core==0.6.0", "einops"]
+
+[project.scripts]
+editor = "editor.cli:main"
+
+[dependency-groups]
+dev = ["pytest", "ruff"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["editor"]
+
+[tool.uv]
+default-groups = ["dev"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests", "run1/training/fast"]
+python_files = ["test_*.py"]
+addopts = "-p no:cacheprovider --ignore=run1/training/fast/judge"
+
+[tool.ruff]
+line-length = 120
+target-version = "py312"
+include = ["editor/**/*.py", "tests/**/*.py"]

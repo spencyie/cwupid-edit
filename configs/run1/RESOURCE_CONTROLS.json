@@ -1,0 +1,10 @@
+{
+ "catalog_sha256": "f9f02f4655aecae6c75cce3700874542be290b86d87043c4f1ab0182970d06b0",
+ "catalog_size": 59,
+ "census_paths": [
+  "../../assets/renderer/looks/looks_census_full.json",
+  "../../assets/renderer/looks/looks_census.json"
+ ],
+ "expected_LUT_value_bytes": 89250000,
+ "look_directory": "../../assets/renderer/looks/tables_v1"
+}

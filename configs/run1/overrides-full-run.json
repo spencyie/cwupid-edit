@@ -1,0 +1,24 @@
+{
+ "_note": "The reward settings of the first full RL run (handoff HANDOFF_RL_FULL_RUN_20261126.md, A2): overrides-decided.json (the owner's decisions D1 to D4, sha256 deba5b01..., every entry copied unchanged) plus the owner's decision of 26 Nov 2026 that the judge is counted at 0.15 for the whole general role (plan items rl.feeling_scene_in_first_run, rl.open_in_first_run): judge.counts_for_role.general true, judge.weight.general 0.15. Open requests keep the open rule (reward.open_rule: judge weight 0), which the settings file itself carries.",
+ "similarity.metric_scale": {
+  "ciede2000": 9.05030677622303,
+  "flip": 0.3226228654384613,
+  "lpips": 0.14469745755195618
+ },
+ "gate2.loose_midpoint": 1.45654114090094,
+ "quality.full_gain": 0.7222295586451934,
+ "checks.unstated_cap_rule": "own_factor",
+ "checks.unstated_cap_own_factor": 1.5,
+ "judge.score_one_at_level": 5.0,
+ "quality.unchanged_value": 0.0,
+ "weights.specific.quality": {
+  "at_pinning_0": 0.3,
+  "at_pinning_1": 0.1
+ },
+ "weights.specific.similarity": {
+  "at_pinning_0": 0.35,
+  "at_pinning_1": 0.65
+ },
+ "judge.counts_for_role.general": true,
+ "judge.weight.general": 0.15
+}

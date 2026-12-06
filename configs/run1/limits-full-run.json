@@ -1,0 +1,4 @@
+{
+ "_note": "The first full RL run's automatic-stop limits. Every number is the default of training/fast/rl_stops.py (handoff A3 setting 7) except one. The owner's decision of 27 Nov 2026, about 19:10Z, after stage 1 stopped itself at update 971 on a 121-nat sampled decision and the session had recommended sparing only the curves tool's point-layout head: 'just remove the nat blocker imo'. The limit on a sampled decision is set out of reach, so no sampled decision stops the run or prints a warning line; a decision that is not a finite number still stops it. Every update's entry still records the largest decision of each kind (tail.decision_abs_max_by_kind, decisions_over_100_nats_by_kind, top_decisions). All other stops are unchanged.",
+ "sampled_decision_nats": 1000000000.0
+}

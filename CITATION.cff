@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this code, please cite the blog post until the paper is out."
+title: "Parametric Photo Editing from Text: A Non-Generative Approach to Photo Editing with a 4B Vision-Language Model"
+authors:
+  - family-names: Wong
+    given-names: Spencer
+year: 2026
+url: "https://cwupid.com/editor/"
+license: Apache-2.0

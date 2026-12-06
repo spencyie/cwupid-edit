@@ -1,0 +1,20 @@
+{
+ "what": "Byte-identical copies of the code the RL labels were measured with. Not edited; never edit them here.",
+ "repository": "pt_renderer (/path/to/pt_renderer)",
+ "branch": "claude/editor-labels-20261115",
+ "commit": "6cecf4fd60f318399147c5cd47c34fb6154f9900",
+ "path": "research/jarvisevo_successor/luna_reward_20261110/",
+ "last_changed": {
+  "measure.py": "42ca4435 (11 Nov 2026)",
+  "measured_sheet.py": "42ca4435 (11 Nov 2026)",
+  "fact_sheet.py": "42ca4435 (11 Nov 2026)",
+  "measure_final_box.py": "b91960c3 (11 Nov 2026)"
+ },
+ "why_these": "measure_final_box.measure_files is how every RL pair was measured against its Lightroom final (ladder_20261112/FINAL_RL.jsonl.gz, 12 Nov 2026), and the labels' edit_facts come from measured_sheet.measure_fact on that measurement (final_sheet.outcome_facts). measured_sheet imports fact_sheet at module level, so it comes too. All four are older than the 12 Nov run.",
+ "sha256": {
+  "measure.py": "a00a2e7ee187f8bfd597e53b707a8e8cd1e375e1ab975b2dd58c7c50e392ed15",
+  "measured_sheet.py": "55aaeb873b28c228f81e91f2a89aeee837183e541901ba3c817227f5437709e8",
+  "fact_sheet.py": "2fa413e5e59169d7c40df4814dc3f930b088ce9729fcb5ea6c752ed6aa56c7a1",
+  "measure_final_box.py": "4f897187a4b48e16e246d946d12463480645e4673b46b1bc4c8cdb6d893747da"
+ }
+}

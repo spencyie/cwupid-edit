@@ -1,0 +1,35 @@
+{
+ "actor_seed": 1947,
+ "adam_epsilon": 1e-08,
+ "betas": [
+  0.9,
+  0.999
+ ],
+ "context_config": "CONTEXT_CONFIG.json",
+ "context_limit": 4096,
+ "decoder_seed": 1911,
+ "device": "cuda:0",
+ "dtype": "bfloat16",
+ "editor_rank": 128,
+ "learning_rate": 0.0001,
+ "max_pixels": 262144,
+ "microbatch": 1,
+ "min_pixels": 65536,
+ "mode": "sft",
+ "model_dir": "../../assets/qwen3.5-4b",
+ "native_colour_models": "../../assets/renderer/colour",
+ "native_config": "../../assets/renderer/FULL_TOOLBOX_CFG.json",
+ "native_models": "../../assets/renderer/numeric/models",
+ "pin_dir": "../../assets/qwen3.5-4b-pin",
+ "pin_receipt_sha256": "3f2d816732f3735398706ecce3020d94d3da73e5ff3fa764c33af41261c48d2b",
+ "request": {
+  "mechanical": "timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing timing"
+ },
+ "resource_controls": "RESOURCE_CONTROLS.json",
+ "role_prompts": {
+  "assessor": "Unused supervised role.",
+  "editor": "Mechanical original-action timing diagnostic. No authored or semantic labels."
+ },
+ "tool_contract": "v9_tool_contract.json",
+ "weight_decay": 0.01
+}
