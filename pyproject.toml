@@ -1,5 +1,5 @@
 [project]
-name = "Darkroom"
+name = "cwupid-edit"
 version = "0.1.0"
 description = "Parametric photo editing from text: Qwen3.5-4B and a 185M decoder that set the sliders of 24 photo tools (run 1)."
 readme = "README.md"

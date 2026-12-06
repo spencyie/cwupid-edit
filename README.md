@@ -42,7 +42,7 @@ The blog has the figures, the equations and the results.
 You need [uv](https://docs.astral.sh/uv/). Training needs Linux and one 96 GB NVIDIA GPU; the tests run on a CPU.
 
 ```bash
-git clone https://github.com/spencyie/Darkroom && cd Darkroom
+git clone https://github.com/spencyie/cwupid-edit && cd cwupid-edit
 uv sync                         # Python 3.12 and every dependency
 uv run pytest -q                # the CPU tests: about 420 pass, and 74 skip until the renderer tables are out
 uv run editor status            # which downloads are present
